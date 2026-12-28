@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 410" width="100%" height="100%" font-family="'Noto Sans TC','Inter',sans-serif">
+  <rect width="960" height="410" rx="14" fill="#F8FAFC"/>
+  <text x="32" y="34" fill="#0F1E3D" font-size="16" font-weight="800">AI 閃速匹配多目標加權評分矩陣（原書表 12-1 重繪）</text>
+  <text x="32" y="54" fill="#64748B" font-size="12">從「一次聘一人」升級為「一次性招募整支團隊」：權衡個人目標（70%）與團隊目標（30%），再乘以 AI 估計接受率</text>
+
+  <!-- Table Container -->
+  <rect x="32" y="72" width="896" height="226" rx="10" fill="#FFFFFF" stroke="#CBD5E1"/>
+
+  <!-- Header Row -->
+  <rect x="32" y="72" width="896" height="48" rx="10" fill="#0F1E3D"/>
+  <rect x="32" y="106" width="896" height="14" fill="#0F1E3D"/>
+  <g fill="#FFFFFF" font-size="12" font-weight="800">
+    <text x="52" y="101">候選團隊組合</text>
+    <text x="200" y="94">個人：聲譽</text>
+    <text x="200" y="110" fill="#93C5FD" font-size="11">權重 40%</text>
+    <text x="340" y="94">個人：成本</text>
+    <text x="340" y="110" fill="#93C5FD" font-size="11">權重 30%</text>
+    <text x="480" y="94">團隊：熟悉度</text>
+    <text x="480" y="110" fill="#FCD34D" font-size="11">權重 15%</text>
+    <text x="620" y="94">團隊：多樣性</text>
+    <text x="620" y="110" fill="#FCD34D" font-size="11">權重 15%</text>
+    <text x="765" y="101">加權綜合得分</text>
+  </g>
+
+  <!-- Row 1: A + B (Winner) -->
+  <rect x="33" y="120" width="894" height="58" fill="#EFF6FF"/>
+  <text x="52" y="146" fill="#1E3A8A" font-size="13.5" font-weight="900">工作者 A ＋ B</text>
+  <rect x="52" y="154" width="66" height="18" rx="4" fill="#D97706"/>
+  <text x="85" y="167" text-anchor="middle" fill="#0F1E3D" font-size="10.5" font-weight="800">最優解</text>
+
+  <text x="200" y="145" fill="#0F172A" font-size="12.5" font-weight="700">平均 94 分</text>
+  <text x="200" y="164" fill="#64748B" font-size="10.5">A:4.9星(95) / B:4.7星(93)</text>
+
+  <text x="340" y="145" fill="#0F172A" font-size="12.5" font-weight="700">平均 65 分</text>
+  <text x="340" y="164" fill="#64748B" font-size="10.5">A:$200/h / B:$50/h</text>
+
+  <text x="480" y="145" fill="#0F172A" font-size="12.5" font-weight="700">50 分</text>
+  <text x="480" y="164" fill="#64748B" font-size="10.5">曾共事 30 小時</text>
+
+  <text x="620" y="145" fill="#0F172A" font-size="12.5" font-weight="700">30 分</text>
+  <text x="620" y="164" fill="#64748B" font-size="10.5">職業網絡高度重疊</text>
+
+  <rect x="765" y="132" width="142" height="34" rx="6" fill="#1E3A8A"/>
+  <text x="836" y="154" text-anchor="middle" fill="#FFFFFF" font-size="15" font-weight="900">69.1 / 100</text>
+
+  <!-- Row 2: B + C -->
+  <line x1="33" y1="178" x2="927" y2="178" stroke="#E2E8F0"/>
+  <text x="52" y="206" fill="#334155" font-size="13.5" font-weight="800">工作者 B ＋ C</text>
+  <text x="200" y="203" fill="#334155" font-size="12.5" font-weight="700">平均 68 分</text>
+  <text x="200" y="222" fill="#64748B" font-size="10.5">B:4.7星(93) / C:3.9星(43)</text>
+
+  <text x="340" y="203" fill="#059669" font-size="12.5" font-weight="700">平均 95 分</text>
+  <text x="340" y="222" fill="#64748B" font-size="10.5">皆為 $50/h（低成本）</text>
+
+  <text x="480" y="203" fill="#E11D48" font-size="12.5" font-weight="700">0 分</text>
+  <text x="480" y="222" fill="#64748B" font-size="10.5">從未合作過</text>
+
+  <text x="620" y="203" fill="#059669" font-size="12.5" font-weight="700">75 分</text>
+  <text x="620" y="222" fill="#64748B" font-size="10.5">職業網絡基本不重疊</text>
+
+  <text x="836" y="212" text-anchor="middle" fill="#334155" font-size="14" font-weight="800">67.0 / 100</text>
+
+  <!-- Row 3: A + C -->
+  <line x1="33" y1="238" x2="927" y2="238" stroke="#E2E8F0"/>
+  <text x="52" y="266" fill="#334155" font-size="13.5" font-weight="800">工作者 A ＋ C</text>
+  <text x="200" y="263" fill="#334155" font-size="12.5" font-weight="700">平均 69 分</text>
+  <text x="200" y="282" fill="#64748B" font-size="10.5">A:4.9星(95) / C:3.9星(43)</text>
+
+  <text x="340" y="263" fill="#334155" font-size="12.5" font-weight="700">平均 65 分</text>
+  <text x="340" y="282" fill="#64748B" font-size="10.5">A:$200/h / C:$50/h</text>
+
+  <text x="480" y="263" fill="#059669" font-size="12.5" font-weight="700">100 分</text>
+  <text x="480" y="282" fill="#64748B" font-size="10.5">曾共事 1,000 小時</text>
+
+  <text x="620" y="263" fill="#E11D48" font-size="12.5" font-weight="700">10 分</text>
+  <text x="620" y="282" fill="#64748B" font-size="10.5">網絡幾乎完全重疊</text>
+
+  <text x="836" y="272" text-anchor="middle" fill="#64748B" font-size="14" font-weight="800">63.6 / 100</text>
+
+  <!-- Bottom Empirical Proof (Huddler) -->
+  <rect x="32" y="314" width="288" height="78" rx="10" fill="#0F1E3D"/>
+  <text x="48" y="340" fill="#FCD34D" font-size="11.5" font-weight="800">組合爆炸規模（Upwork 1,800 萬人）</text>
+  <text x="48" y="366" fill="#FFFFFF" font-size="19" font-weight="900">9.71 × 10²⁰ 種</text>
+  <text x="48" y="383" fill="#93C5FD" font-size="11">3 人組合數遠超人工篩選極限，必賴 AI 演算法</text>
+
+  <rect x="336" y="314" width="288" height="78" rx="10" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.5"/>
+  <text x="352" y="340" fill="#1E3A8A" font-size="11.5" font-weight="800">史丹佛 Huddler 實驗（200+ 人實測）</text>
+  <text x="352" y="366" fill="#2563EB" font-size="19" font-weight="900">產出 2× ｜ 點擊率 2×</text>
+  <text x="352" y="383" fill="#475569" font-size="11">「可用性＋熟悉度」組建速度比對照組快 5 倍</text>
+
+  <rect x="640" y="314" width="288" height="78" rx="10" fill="#FFFBEB" stroke="#D97706" stroke-width="1.5"/>
+  <text x="656" y="340" fill="#92400E" font-size="11.5" font-weight="800">期望價值公式（應對拒邀與爽約）</text>
+  <text x="656" y="365" fill="#B45309" font-size="14" font-weight="900">加權分數 × AI 估計接受率</text>
+  <text x="656" y="383" fill="#78350F" font-size="11">例：100分×1% (1.0) &lt; 10分×50% (5.0)</text>
+</svg>

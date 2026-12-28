@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 410" width="100%" height="100%" font-family="'Noto Sans TC','Inter',sans-serif">
+  <defs>
+    <marker id="depArr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#D97706"/>
+    </marker>
+  </defs>
+  <rect width="960" height="410" rx="14" fill="#F8FAFC"/>
+
+  <!-- Top Bar imitating Foundry UI (Redrawn from Fig 5-1) -->
+  <rect x="20" y="16" width="920" height="42" rx="8" fill="#0F1E3D"/>
+  <text x="38" y="42" fill="#FFFFFF" font-size="14" font-weight="800">FOUNDRY 協作時間線（原書圖 5-1 重繪：按角色展開之相依任務網絡）</text>
+  <rect x="750" y="25" width="92" height="24" rx="5" fill="#2563EB"/>
+  <text x="796" y="41" text-anchor="middle" fill="#FFFFFF" font-size="11" font-weight="700">請求變更 (PR)</text>
+  <rect x="850" y="25" width="76" height="24" rx="5" fill="#D97706"/>
+  <text x="888" y="41" text-anchor="middle" fill="#0F1E3D" font-size="11" font-weight="800">即時同步</text>
+
+  <!-- Left Role Sidebar -->
+  <rect x="20" y="66" width="185" height="324" rx="8" fill="#FFFFFF" stroke="#CBD5E1"/>
+  <text x="34" y="92" fill="#0F1E3D" font-size="12.5" font-weight="800">團隊角色（6 個角色）</text>
+
+  <g font-size="11.5" font-weight="600">
+    <circle cx="40" cy="122" r="5" fill="#1E3A8A"/><text x="52" y="126" fill="#0F172A">平台 UI 設計師</text>
+    <circle cx="40" cy="166" r="5" fill="#2563EB"/><text x="52" y="170" fill="#0F172A">問答模組 UI 設計師</text>
+    <circle cx="40" cy="210" r="5" fill="#3B82F6"/><text x="52" y="214" fill="#0F172A">用戶 UI 設計師</text>
+    <circle cx="40" cy="254" r="5" fill="#D97706"/><text x="52" y="258" fill="#0F172A">平面設計師</text>
+    <circle cx="40" cy="298" r="5" fill="#059669"/><text x="52" y="302" fill="#0F172A">問答後端開發者</text>
+    <circle cx="40" cy="342" r="5" fill="#0D9488"/><text x="52" y="346" fill="#0F172A">用戶後端開發者</text>
+  </g>
+  <rect x="32" y="360" width="160" height="22" rx="4" fill="#EFF6FF"/>
+  <text x="112" y="375" text-anchor="middle" fill="#1E3A8A" font-size="10.5" font-weight="700">所有角色皆享單一信息源</text>
+
+  <!-- Main Timeline Canvas -->
+  <rect x="215" y="66" width="725" height="324" rx="8" fill="#FFFFFF" stroke="#CBD5E1"/>
+  <!-- Time Axis -->
+  <rect x="215" y="66" width="725" height="30" rx="6" fill="#F1F5F9"/>
+  <g fill="#475569" font-size="11" font-weight="700">
+    <text x="235" y="85">0:00</text>
+    <text x="360" y="85">3:00</text>
+    <text x="545" y="85">6:00</text>
+    <text x="720" y="85">8:00</text>
+    <text x="855" y="85">9:30+</text>
+  </g>
+  <!-- Grid Lines -->
+  <g stroke="#E2E8F0" stroke-dasharray="4 3">
+    <line x1="365" y1="96" x2="365" y2="390"/>
+    <line x1="550" y1="96" x2="550" y2="390"/>
+    <line x1="725" y1="96" x2="725" y2="390"/>
+    <line x1="860" y1="96" x2="860" y2="390"/>
+  </g>
+
+  <!-- Row 1: Platform UI -->
+  <rect x="232" y="106" width="128" height="34" rx="6" fill="#1E3A8A"/>
+  <text x="242" y="122" fill="#FFFFFF" font-size="11" font-weight="700">主頁與登錄線框圖</text>
+  <text x="242" y="135" fill="#93C5FD" font-size="10">已完成</text>
+
+  <rect x="372" y="106" width="168" height="34" rx="6" fill="#1E3A8A"/>
+  <text x="382" y="122" fill="#FFFFFF" font-size="11" font-weight="700">新聞推送頁線框圖</text>
+  <text x="382" y="135" fill="#93C5FD" font-size="10">已完成</text>
+
+  <rect x="556" y="106" width="156" height="34" rx="6" fill="#2563EB"/>
+  <text x="566" y="122" fill="#FFFFFF" font-size="11" font-weight="700">整合全站線框圖</text>
+  <text x="566" y="135" fill="#DBEAFE" font-size="10">1 小時 45 分鐘</text>
+
+  <rect x="734" y="106" width="184" height="34" rx="6" fill="#3B82F6"/>
+  <text x="744" y="122" fill="#FFFFFF" font-size="11" font-weight="700">啟發式可用性分析</text>
+  <text x="744" y="135" fill="#EFF6FF" font-size="10">2 小時 15 分鐘</text>
+
+  <!-- Row 2: QA UI -->
+  <rect x="372" y="150" width="168" height="34" rx="6" fill="#DBEAFE" stroke="#2563EB"/>
+  <text x="382" y="166" fill="#1E3A8A" font-size="11" font-weight="700">問答頁面線框圖</text>
+  <text x="382" y="179" fill="#475569" font-size="10">3 小時 38 分鐘</text>
+
+  <!-- Row 3: User UI -->
+  <rect x="372" y="194" width="168" height="34" rx="6" fill="#DBEAFE" stroke="#3B82F6"/>
+  <text x="382" y="210" fill="#1E3A8A" font-size="11" font-weight="700">用戶資料頁線框圖</text>
+  <text x="382" y="223" fill="#475569" font-size="10">3 小時 45 分鐘</text>
+
+  <!-- Row 4: Graphic Designer -->
+  <rect x="556" y="238" width="156" height="34" rx="6" fill="#FEF3C7" stroke="#D97706"/>
+  <text x="566" y="254" fill="#92400E" font-size="11" font-weight="700">設計品牌 Logo</text>
+  <text x="566" y="267" fill="#78350F" font-size="10">2 小時</text>
+
+  <rect x="734" y="238" width="120" height="34" rx="6" fill="#FEF3C7" stroke="#D97706"/>
+  <text x="744" y="254" fill="#92400E" font-size="11" font-weight="700">視覺配色規範</text>
+  <text x="744" y="267" fill="#78350F" font-size="10">2 小時</text>
+
+  <!-- Row 5 & 6: Backend -->
+  <rect x="556" y="282" width="156" height="34" rx="6" fill="#D1FAE5" stroke="#059669"/>
+  <text x="566" y="298" fill="#065F46" font-size="11" font-weight="700">問答數據庫架構</text>
+  <text x="566" y="311" fill="#047857" font-size="10">3 小時</text>
+
+  <rect x="556" y="326" width="156" height="34" rx="6" fill="#CCFBF1" stroke="#0D9488"/>
+  <text x="566" y="342" fill="#115E59" font-size="11" font-weight="700">用戶數據庫架構</text>
+  <text x="566" y="355" fill="#0F766E" font-size="10">3 小時</text>
+
+  <!-- Dependency Arrows -->
+  <path d="M 540 167 C 550 167, 548 123, 554 123" fill="none" stroke="#D97706" stroke-width="2" marker-end="url(#depArr)"/>
+  <path d="M 540 211 C 550 211, 548 128, 554 128" fill="none" stroke="#D97706" stroke-width="2" marker-end="url(#depArr)"/>
+  <path d="M 712 123 L 732 123" fill="none" stroke="#D97706" stroke-width="2" marker-end="url(#depArr)"/>
+  <path d="M 712 255 L 732 255" fill="none" stroke="#D97706" stroke-width="2" marker-end="url(#depArr)"/>
+
+  <!-- Footer Note -->
+  <text x="232" y="381" fill="#475569" font-size="11" font-weight="600">核心設計原理：每個節點明確標註「角色 × 任務 × 耗時 × 前後交接」，新專家入職 1 分鐘即可看懂全局位置</text>
+</svg>

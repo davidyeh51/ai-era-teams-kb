@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 400" width="100%" height="100%" font-family="'Noto Sans TC','Inter',sans-serif">
+  <rect width="960" height="400" rx="14" fill="#F8FAFC"/>
+  <text x="32" y="36" fill="#0F1E3D" font-size="16" font-weight="800">科斯交易成本轉移：傳統階層企業 vs. AI 驅動閃速團隊</text>
+  <text x="32" y="56" fill="#64748B" font-size="12">依據原書 Ch 01–04 實證指標對比（羅納德·科斯企業邊界理論 × Foundry / Upwork / 埃森哲案例）</text>
+
+  <!-- Left: Traditional -->
+  <rect x="32" y="76" width="420" height="296" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <rect x="32" y="76" width="420" height="40" rx="10" fill="#475569"/>
+  <rect x="32" y="104" width="420" height="12" fill="#475569"/>
+  <text x="52" y="102" fill="#FFFFFF" font-size="14" font-weight="800">傳統固定組織（19 世紀鐵路組織思維）</text>
+
+  <g transform="translate(52, 134)">
+    <text x="0" y="16" fill="#64748B" font-size="11.5" font-weight="700">填補新職位平均耗時</text>
+    <rect x="0" y="24" width="360" height="24" rx="5" fill="#E2E8F0"/>
+    <rect x="0" y="24" width="320" height="24" rx="5" fill="#64748B"/>
+    <text x="328" y="40" fill="#334155" font-size="12" font-weight="800">14–25 天</text>
+
+    <text x="0" y="72" fill="#64748B" font-size="11.5" font-weight="700">團隊磨合與協調方式</text>
+    <text x="0" y="92" fill="#334155" font-size="12.5">• 依賴數月～數年共事累積默契，難以臨時跨界</text>
+    <text x="0" y="112" fill="#334155" font-size="12.5">• 交易成本高昂，迫使企業將所有技能綁在內部全職編制</text>
+
+    <text x="0" y="146" fill="#64748B" font-size="11.5" font-weight="700">組織彈性與成本結構</text>
+    <text x="0" y="166" fill="#334155" font-size="12.5">• 固定人力成本高，面對需求突變反應遲緩</text>
+    <text x="0" y="186" fill="#334155" font-size="12.5">• 1996–2015 美國上市公司由 8,000 家縮減至 4,000+ 家</text>
+  </g>
+
+  <!-- Center Arrow -->
+  <g transform="translate(464, 198)">
+    <circle cx="16" cy="16" r="18" fill="#D97706"/>
+    <text x="16" y="21" text-anchor="middle" fill="#FFFFFF" font-size="14" font-weight="900">VS</text>
+  </g>
+
+  <!-- Right: Flash Teams -->
+  <rect x="508" y="76" width="420" height="296" rx="12" fill="#FFFFFF" stroke="#1E3A8A" stroke-width="2"/>
+  <rect x="508" y="76" width="420" height="40" rx="10" fill="#1E3A8A"/>
+  <rect x="508" y="104" width="420" height="12" fill="#1E3A8A"/>
+  <text x="528" y="102" fill="#FFFFFF" font-size="14" font-weight="800">AI 驅動閃速團隊（21 世紀彈性組織）</text>
+
+  <g transform="translate(528, 134)">
+    <text x="0" y="16" fill="#1E3A8A" font-size="11.5" font-weight="700">預審專家池中位數招募耗時（Foundry 實證）</text>
+    <rect x="0" y="24" width="360" height="24" rx="5" fill="#DBEAFE"/>
+    <rect x="0" y="24" width="38" height="24" rx="5" fill="#D97706"/>
+    <text x="48" y="40" fill="#B45309" font-size="13" font-weight="900">14 分鐘（壓縮 99%+ 招募前置時間）</text>
+
+    <text x="0" y="72" fill="#1E3A8A" font-size="11.5" font-weight="700">核心協作與動態履約機制</text>
+    <text x="0" y="92" fill="#0F172A" font-size="12.5">• 以「角色清晰度 ＋ SSOT 文檔」取代漫長磨合期</text>
+    <text x="0" y="112" fill="#0F172A" font-size="12.5">• API、公開評分與 AI 匹配將搜尋與簽約成本壓至趨零</text>
+
+    <text x="0" y="146" fill="#1E3A8A" font-size="11.5" font-weight="700">原書實戰成果驗證</text>
+    <rect x="0" y="156" width="174" height="58" rx="8" fill="#EFF6FF" stroke="#93C5FD"/>
+    <text x="12" y="177" fill="#1E3A8A" font-size="15" font-weight="900">6 週 / 30+ 人</text>
+    <text x="12" y="196" fill="#334155" font-size="11">馬克醫生建成 HIPAA 急診系統</text>
+
+    <rect x="186" y="156" width="174" height="58" rx="8" fill="#FFFBEB" stroke="#FCD34D"/>
+    <text x="198" y="177" fill="#B45309" font-size="15" font-weight="900">成本僅 1/8</text>
+    <text x="198" y="196" fill="#334155" font-size="11">埃森哲研討會門戶專案實測</text>
+  </g>
+</svg>

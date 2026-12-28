@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI時代團隊知識庫｜企業共學與麥肯錫結構化簡報平台</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+  <!-- Google OAuth Login Gate -->
+  <section id="authGate" class="auth-gate">
+    <div class="auth-card">
+      <div class="auth-eyebrow">ENTERPRISE KNOWLEDGE BASE · AI-ERA TEAMS</div>
+      <h1>AI時代團隊知識庫</h1>
+      <p>專為個人與公司團隊打造的 AI 組織管理共學平台。以「每本書為一單位」收錄麥肯錫 15 分鐘高階結構化簡報、原創重繪 SVG 圖解與全域關鍵字檢索。</p>
+      <button id="btnGoogleLogin" class="btn-google" type="button">
+        <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
+          <path fill="#4285F4" d="M23.49 12.27c0-.79-.07-1.54-.2-2.27H12v4.3h6.45a5.52 5.52 0 0 1-2.39 3.62v3h3.87c2.26-2.08 3.56-5.15 3.56-8.65z"/>
+          <path fill="#34A853" d="M12 24c3.24 0 5.95-1.07 7.94-2.91l-3.87-3c-1.07.72-2.45 1.15-4.07 1.15-3.13 0-5.78-2.11-6.73-4.96H1.27v3.1A12 12 0 0 0 12 24z"/>
+          <path fill="#FBBC05" d="M5.27 14.28A7.22 7.22 0 0 1 4.9 12c0-.79.14-1.56.37-2.28v-3.1H1.27A12 12 0 0 0 0 12c0 1.94.46 3.77 1.27 5.38l4-3.1z"/>
+          <path fill="#EA4335" d="M12 4.76c1.76 0 3.34.61 4.58 1.8l3.44-3.44C17.95 1.19 15.24 0 12 0A12 12 0 0 0 1.27 6.62l4 3.1c.95-2.85 3.6-4.96 6.73-4.96z"/>
+        </svg>
+        <span>使用 Google 帳號登入</span>
+      </button>
+      <div id="authStatus" class="auth-status"></div>
+      <div class="auth-meta">
+        <div>🔒 身分驗證由 Supabase Auth × PostgreSQL RLS 安全控管</div>
+        <div>👑 系統管理者：<strong>davidyeh51@gmail.com</strong>｜團隊成員自動配發「使用者」權限</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Authenticated App -->
+  <div id="appShell" class="hidden">
+    <header class="topbar">
+      <div class="topbar-inner">
+        <a href="index.html" class="brand">
+          <div class="brand-mark">AI</div>
+          <div>
+            <span class="brand-title">AI時代團隊知識庫</span>
+            <span class="brand-sub">McKinsey Executive Briefing · 個人與公司團隊共學中樞</span>
+          </div>
+        </a>
+        <div class="topbar-actions">
+          <div class="user-pill">
+            <span id="userName">載入中...</span>
+            <span id="userRoleBadge" class="role-badge user">使用者</span>
+          </div>
+          <button id="btnAdminPanel" class="btn btn-accent hidden" type="button">⚙ 管理者後台</button>
+          <button id="btnSignOut" class="btn btn-ghost-dark" type="button">登出</button>
+        </div>
+      </div>
+    </header>
+
+    <section class="hero">
+      <div class="hero-inner">
+        <div class="hero-kicker">● MCKINSEY STRUCTURED KNOWLEDGE BASE · 繁體中文</div>
+        <h1>用 21 世紀的 AI 引擎，重構團隊與組織協作邏輯</h1>
+        <p class="hero-lead">
+          以「每本書／每次共學會議」為獨立擴充單元，嚴格依循麥肯錫金字塔原理萃取核心論點、15 分鐘高階簡報、原創重繪 SVG 圖表與企業落地行動方案，支援跨書全域關鍵字檢索與團隊筆記同步。
+        </p>
+
+        <div class="search-box">
+          <input id="globalSearchInput" type="search" placeholder="搜尋跨書關鍵字（例：角色清晰度、拉取請求、DreamTeam、組織樂高、3分鐘預警、14分鐘）..." autocomplete="off" />
+          <button id="btnSearchClear" class="btn btn-outline hidden" type="button">清除</button>
+          <button id="btnSearchRun" class="btn btn-primary" type="button">🔍 檢索</button>
+        </div>
+
+        <div class="search-chips">
+          <span>熱門關鍵字：</span>
+          <button class="search-chip" data-q="交易成本">交易成本</button>
+          <button class="search-chip" data-q="角色清晰度">角色清晰度</button>
+          <button class="search-chip" data-q="拉取請求">拉取請求 PR</button>
+          <button class="search-chip" data-q="鳥瞰式領導">鳥瞰式領導</button>
+          <button class="search-chip" data-q="組織樂高">組織樂高</button>
+          <button class="search-chip" data-q="DreamTeam">DreamTeam</button>
+          <button class="search-chip" data-q="早期預警">3 分鐘預警</button>
+          <button class="search-chip" data-q="超越身臨其境">超越身臨其境</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="kpi-strip">
+      <div class="kpi-card">
+        <div class="kpi-label">已發布經典簡報</div>
+        <div class="kpi-value" id="kpiPublished">1 本</div>
+        <div class="kpi-sub">預留無限書籍擴充框架</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">總簡報頁數（15分鐘版）</div>
+        <div class="kpi-value" id="kpiSlides">18 頁</div>
+        <div class="kpi-sub">逐頁附三段式麥肯錫講稿</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">原創重繪 SVG 圖解</div>
+        <div class="kpi-value" id="kpiSvgs">8 張</div>
+        <div class="kpi-sub">高解析向量圖表零失真</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">團隊共學筆記／書籤</div>
+        <div class="kpi-value" id="kpiCollab">即時同步</div>
+        <div class="kpi-sub">Supabase RLS 雲端保存</div>
+      </div>
+    </section>
+
+    <main class="container">
+      <!-- Live Search Results -->
+      <section id="searchResultsPanel" class="search-results-panel hidden">
+        <div class="section-header" style="margin-bottom:8px;">
+          <div>
+            <h2 id="searchResultTitle" style="font-size:18px;">搜尋結果</h2>
+            <p id="searchResultMeta">點擊任一結果即可直達該書簡報之對應頁面</p>
+          </div>
+          <button id="btnCloseSearch" class="btn btn-outline" type="button">收合結果</button>
+        </div>
+        <div id="searchResultsList"></div>
+      </section>
+
+      <!-- Books / Meetings Catalog -->
+      <div class="section-header">
+        <div>
+          <h2>📚 知識庫書單與共學簡報總覽（以每本書為單位）</h2>
+          <p>從首頁一鍵進入各書 15 分鐘麥肯錫完整簡報；後續新增書籍只需於資料庫與檢索索引追加單元即可無縫擴充。</p>
+        </div>
+        <div style="display:flex; gap:8px;">
+          <button class="btn btn-outline filter-btn active" data-filter="all" type="button">全部單元</button>
+          <button class="btn btn-outline filter-btn" data-filter="published" type="button">已發布簡報</button>
+          <button class="btn btn-outline filter-btn" data-filter="planned" type="button">規劃中書單</button>
+        </div>
+      </div>
+
+      <section id="booksGrid" class="books-grid"></section>
+    </main>
+
+    <footer class="footer">
+      AI時代團隊知識庫 · GitHub Pages × Supabase Auth / PostgreSQL RLS 整合架構 · 管理者：davidyeh51@gmail.com
+    </footer>
+  </div>
+
+  <!-- Admin Modal (Visible only to admin role) -->
+  <div id="adminModal" class="modal-backdrop hidden">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3>⚙ 管理者控制台（davidyeh51@gmail.com）</h3>
+        <button id="btnCloseAdmin" class="btn btn-outline" type="button">關閉</button>
+      </div>
+
+      <div class="admin-tabs">
+        <button class="admin-tab active" data-tab="members" type="button">👥 成員與權限管理</button>
+        <button class="admin-tab" data-tab="books" type="button">📚 新增／擴充書籍單元</button>
+        <button class="admin-tab" data-tab="logs" type="button">🧾 登入與稽核紀錄</button>
+      </div>
+
+      <!-- Tab: Members -->
+      <div id="adminTabMembers">
+        <form id="formAddMember" class="form-grid" style="background:#F8FAFC;padding:14px;border-radius:10px;border:1px solid #E2E8F0;margin-bottom:16px;">
+          <div class="form-field">
+            <label>團隊成員 Google Email</label>
+            <input id="newMemberEmail" type="email" required placeholder="colleague@company.com" />
+          </div>
+          <div class="form-field">
+            <label>顯示名稱</label>
+            <input id="newMemberName" type="text" placeholder="王小明" />
+          </div>
+          <div class="form-field">
+            <label>權限角色</label>
+            <select id="newMemberRole">
+              <option value="user">使用者 (user)</option>
+              <option value="admin">管理者 (admin)</option>
+            </select>
+          </div>
+          <div class="form-field" style="justify-content:flex-end;">
+            <button class="btn btn-primary" type="submit" style="height:38px;">＋ 預先授權／更新成員</button>
+          </div>
+        </form>
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Email</th>
+              <th>名稱</th>
+              <th>角色</th>
+              <th>狀態</th>
+              <th>操作</th>
+            </tr>
+          </thead>
+          <tbody id="membersTableBody"></tbody>
+        </table>
+      </div>
+
+      <!-- Tab: Books -->
+      <div id="adminTabBooks" class="hidden">
+        <form id="formAddBook" class="form-grid" style="background:#F8FAFC;padding:16px;border-radius:10px;border:1px solid #E2E8F0;">
+          <div class="form-field">
+            <label>書籍 ID（英文 slug）</label>
+            <input id="bkId" type="text" required placeholder="e.g. team-topologies" />
+          </div>
+          <div class="form-field">
+            <label>編號代碼</label>
+            <input id="bkCode" type="text" required placeholder="BOOK-04" />
+          </div>
+          <div class="form-field">
+            <label>書名／會議主題</label>
+            <input id="bkTitle" type="text" required placeholder="輸入書名" />
+          </div>
+          <div class="form-field">
+            <label>作者</label>
+            <input id="bkAuthor" type="text" placeholder="作者姓名" />
+          </div>
+          <div class="form-field full">
+            <label>一句話核心副標題</label>
+            <input id="bkSubtitle" type="text" placeholder="這本書解決什麼核心問題？" />
+          </div>
+          <div class="form-field">
+            <label>狀態</label>
+            <select id="bkStatus">
+              <option value="planned">規劃中 (planned)</option>
+              <option value="published">已發布 (published)</option>
+            </select>
+          </div>
+          <div class="form-field">
+            <label>簡報相對路徑（選填）</label>
+            <input id="bkUrl" type="text" placeholder="decks/new-book.html" />
+          </div>
+          <div class="form-field full">
+            <label>核心摘要</label>
+            <textarea id="bkSummary" rows="3" placeholder="麥肯錫結構化摘要..."></textarea>
+          </div>
+          <div class="form-field full">
+            <button class="btn btn-primary" type="submit">💾 儲存並擴充至知識庫書單</button>
+          </div>
+        </form>
+      </div>
+
+      <!-- Tab: Audit Logs -->
+      <div id="adminTabLogs" class="hidden">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>時間</th>
+              <th>帳號</th>
+              <th>動作</th>
+              <th>明細</th>
+            </tr>
+          </thead>
+          <tbody id="logsTableBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/supabase-client.js"></script>
+  <script src="js/search-index.js"></script>
+  <script>
+    (function () {
+      const authGate = document.getElementById('authGate');
+      const appShell = document.getElementById('appShell');
+      const authStatus = document.getElementById('authStatus');
+      const btnGoogleLogin = document.getElementById('btnGoogleLogin');
+      const btnSignOut = document.getElementById('btnSignOut');
+      const btnAdminPanel = document.getElementById('btnAdminPanel');
+      const userNameEl = document.getElementById('userName');
+      const userRoleBadge = document.getElementById('userRoleBadge');
+
+      const searchInput = document.getElementById('globalSearchInput');
+      const btnSearchRun = document.getElementById('btnSearchRun');
+      const btnSearchClear = document.getElementById('btnSearchClear');
+      const btnCloseSearch = document.getElementById('btnCloseSearch');
+      const searchPanel = document.getElementById('searchResultsPanel');
+      const searchList = document.getElementById('searchResultsList');
+      const searchTitle = document.getElementById('searchResultTitle');
+      const booksGrid = document.getElementById('booksGrid');
+
+      let currentMember = null;
+      let booksData = [...window.AITKB_BOOKS_FALLBACK];
+      let currentFilter = 'all';
+
+      function showStatus(msg, type = 'info') {
+        authStatus.textContent = msg;
+        authStatus.className = 'auth-status ' + type;
+      }
+
+      btnGoogleLogin.addEventListener('click', async () => {
+        try {
+          showStatus('正在導向 Google 安全登入...', 'info');
+          await window.AITKB.signInWithGoogle();
+        } catch (err) {
+          showStatus('Google 登入啟動失敗：' + (err.message || err), 'error');
+        }
+      });
+
+      btnSignOut.addEventListener('click', () => window.AITKB.signOut());
+
+      function escapeHtml(str) {
+        return String(str || '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      function highlight(text, query) {
+        let out = escapeHtml(text);
+        const tokens = (query || '').trim().split(/\s+/).filter(Boolean);
+        for (const tok of tokens) {
+          const safe = tok.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+          out = out.replace(new RegExp(`(${safe})`, 'gi'), '<mark>$1</mark>');
+        }
+        return out;
+      }
+
+      function renderBooks() {
+        const filtered = booksData.filter((b) =>
+          currentFilter === 'all' ? true : b.status === currentFilter
+        );
+
+        const publishedCount = booksData.filter((b) => b.status === 'published').length;
+        const totalSlides = booksData.reduce((s, b) => s + (b.slides_count || 0), 0);
+        const totalSvgs = booksData.reduce((s, b) => s + (b.svg_count || 0), 0);
+
+        document.getElementById('kpiPublished').textContent = `${publishedCount} 本`;
+        document.getElementById('kpiSlides').textContent = `${totalSlides} 頁`;
+        document.getElementById('kpiSvgs').textContent = `${totalSvgs} 張`;
+
+        booksGrid.innerHTML = filtered
+          .map((b) => {
+            const isPub = b.status === 'published' && b.deck_url;
+            const tagsHtml = (b.tags || [])
+              .map((t) => `<span class="tag" data-tag="${escapeHtml(t)}">#${escapeHtml(t)}</span>`)
+              .join('');
+
+            return `
+              <article class="book-card ${isPub ? 'published' : 'planned'}">
+                <div class="book-card-top">
+                  <div class="book-code-row">
+                    <span class="book-code">${escapeHtml(b.code)} · ${escapeHtml(b.category)}</span>
+                    <span class="status-pill ${isPub ? 'published' : 'planned'}">${isPub ? '已發布簡報' : '規劃中書單'}</span>
+                  </div>
+                  <h3>《${escapeHtml(b.title)}》</h3>
+                  <p class="book-sub">${escapeHtml(b.subtitle)}</p>
+                </div>
+                <div class="book-card-body">
+                  <div class="book-author">作者：${escapeHtml(b.author || '待補')} ${b.meeting_date ? '｜共學日期：' + escapeHtml(b.meeting_date) : ''}</div>
+                  <p class="book-summary">${escapeHtml(b.summary)}</p>
+                  <div class="book-stats">
+                    <span class="book-stat">⏱ ${b.duration_min || 15} 分鐘完整版</span>
+                    <span class="book-stat">📑 ${b.slides_count || 0} 頁簡報</span>
+                    <span class="book-stat">🎨 ${b.svg_count || 0} 張原創 SVG</span>
+                  </div>
+                  <div class="tag-list">${tagsHtml}</div>
+                  <div class="book-card-footer">
+                    ${
+                      isPub
+                        ? `<a class="btn btn-primary" style="flex:1;" href="${escapeHtml(b.deck_url)}">▶ 進入 15 分鐘麥肯錫簡報</a>`
+                        : `<button class="btn btn-outline" style="flex:1;opacity:0.7;cursor:default;" disabled>⏳ 待匯入來源並製作簡報</button>`
+                    }
+                  </div>
+                </div>
+              </article>
+            `;
+          })
+          .join('');
+
+        booksGrid.querySelectorAll('.tag').forEach((el) => {
+          el.addEventListener('click', () => {
+            searchInput.value = el.dataset.tag;
+            runSearch();
+            searchPanel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          });
+        });
+      }
+
+      function runSearch() {
+        const q = searchInput.value.trim();
+        btnSearchClear.classList.toggle('hidden', !q);
+        if (!q) {
+          searchPanel.classList.add('hidden');
+          return;
+        }
+        const results = window.AITKB_SEARCH(q);
+        searchPanel.classList.remove('hidden');
+        searchTitle.textContent = `🔍 「${q}」檢索結果（共 ${results.length} 筆匹配）`;
+
+        if (!results.length) {
+          searchList.innerHTML = `<div style="padding:16px;color:#64748B;font-size:14px;">查無完全相符之簡報內容，建議改試更簡短的關鍵字（如：角色、AI、預警、樂高、修復）。</div>`;
+          return;
+        }
+
+        searchList.innerHTML = results
+          .map(
+            (r) => `
+            <a class="search-result-item" href="${escapeHtml(r.deckUrl)}">
+              <div class="search-result-meta">
+                <span>${escapeHtml(r.bookCode)} 《${escapeHtml(r.bookTitle)}》</span>
+                <span>·</span>
+                <span>Slide ${r.slideNo}（${escapeHtml(r.section)}）</span>
+              </div>
+              <div class="search-result-title">${highlight(r.title, q)}</div>
+              <div class="search-result-snippet">${highlight(r.content, q)}</div>
+            </a>
+          `
+          )
+          .join('');
+      }
+
+      btnSearchRun.addEventListener('click', runSearch);
+      searchInput.addEventListener('input', runSearch);
+      btnSearchClear.addEventListener('click', () => {
+        searchInput.value = '';
+        runSearch();
+      });
+      btnCloseSearch.addEventListener('click', () => searchPanel.classList.add('hidden'));
+
+      document.querySelectorAll('.search-chip').forEach((chip) => {
+        chip.addEventListener('click', () => {
+          searchInput.value = chip.dataset.q;
+          runSearch();
+        });
+      });
+
+      document.querySelectorAll('.filter-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.filter-btn').forEach((b) => b.classList.remove('btn-primary'));
+          btn.classList.add('btn-primary');
+          currentFilter = btn.dataset.filter;
+          renderBooks();
+        });
+      });
+
+      // Admin Modal Logic
+      const adminModal = document.getElementById('adminModal');
+      const btnCloseAdmin = document.getElementById('btnCloseAdmin');
+
+      async function loadAdminMembers() {
+        const { data, error } = await window.AITKB.sb
+          .from('aitkb_members')
+          .select('*')
+          .order('role', { ascending: true })
+          .order('created_at', { ascending: false });
+        if (error || !data) return;
+        const tbody = document.getElementById('membersTableBody');
+        tbody.innerHTML = data
+          .map(
+            (m) => `
+          <tr>
+            <td><strong>${escapeHtml(m.email)}</strong></td>
+            <td>${escapeHtml(m.name || '-')}</td>
+            <td><span class="role-badge ${m.role === 'admin' ? 'admin' : 'user'}">${m.role === 'admin' ? '管理者' : '使用者'}</span></td>
+            <td>${m.active ? '✅ 啟用中' : '⛔ 已停用'}</td>
+            <td>
+              ${
+                m.email === window.AITKB.ADMIN_EMAIL
+                  ? '<span style="color:#94A3B8;font-size:12px;">系統主管理者</span>'
+                  : `<button class="btn btn-outline btn-toggle-role" data-email="${escapeHtml(m.email)}" data-role="${m.role === 'admin' ? 'user' : 'admin'}" style="padding:4px 8px;font-size:11.5px;">切為${m.role === 'admin' ? '使用者' : '管理者'}</button>
+                     <button class="btn btn-outline btn-toggle-active" data-email="${escapeHtml(m.email)}" data-active="${!m.active}" style="padding:4px 8px;font-size:11.5px;">${m.active ? '停用' : '啟用'}</button>`
+              }
+            </td>
+          </tr>
+        `
+          )
+          .join('');
+
+        tbody.querySelectorAll('.btn-toggle-role').forEach((btn) => {
+          btn.addEventListener('click', async () => {
+            await window.AITKB.sb
+              .from('aitkb_members')
+              .update({ role: btn.dataset.role, updated_at: new Date().toISOString() })
+              .eq('email', btn.dataset.email);
+            await window.AITKB.logAudit(currentMember.email, 'change_role', {
+              target: btn.dataset.email,
+              role: btn.dataset.role,
+            });
+            loadAdminMembers();
+          });
+        });
+
+        tbody.querySelectorAll('.btn-toggle-active').forEach((btn) => {
+          btn.addEventListener('click', async () => {
+            const active = btn.dataset.active === 'true';
+            await window.AITKB.sb
+              .from('aitkb_members')
+              .update({ active, updated_at: new Date().toISOString() })
+              .eq('email', btn.dataset.email);
+            await window.AITKB.logAudit(currentMember.email, 'toggle_active', {
+              target: btn.dataset.email,
+              active,
+            });
+            loadAdminMembers();
+          });
+        });
+      }
+
+      async function loadAdminLogs() {
+        const { data } = await window.AITKB.sb
+          .from('aitkb_audit_logs')
+          .select('*')
+          .order('created_at', { ascending: false })
+          .limit(30);
+        const tbody = document.getElementById('logsTableBody');
+        tbody.innerHTML = (data || [])
+          .map(
+            (l) => `
+          <tr>
+            <td>${new Date(l.created_at).toLocaleString('zh-TW')}</td>
+            <td>${escapeHtml(l.actor_email)}</td>
+            <td><strong>${escapeHtml(l.action)}</strong></td>
+            <td style="font-size:12px;color:#475569;">${escapeHtml(JSON.stringify(l.detail))}</td>
+          </tr>
+        `
+          )
+          .join('');
+      }
+
+      btnAdminPanel.addEventListener('click', () => {
+        adminModal.classList.remove('hidden');
+        loadAdminMembers();
+        loadAdminLogs();
+      });
+      btnCloseAdmin.addEventListener('click', () => adminModal.classList.add('hidden'));
+
+      document.querySelectorAll('.admin-tab').forEach((tab) => {
+        tab.addEventListener('click', () => {
+          document.querySelectorAll('.admin-tab').forEach((t) => t.classList.remove('active'));
+          tab.classList.add('active');
+          document.getElementById('adminTabMembers').classList.toggle('hidden', tab.dataset.tab !== 'members');
+          document.getElementById('adminTabBooks').classList.toggle('hidden', tab.dataset.tab !== 'books');
+          document.getElementById('adminTabLogs').classList.toggle('hidden', tab.dataset.tab !== 'logs');
+        });
+      });
+
+      document.getElementById('formAddMember').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const email = document.getElementById('newMemberEmail').value.trim().toLowerCase();
+        const name = document.getElementById('newMemberName').value.trim();
+        const role = document.getElementById('newMemberRole').value;
+        if (!email) return;
+        await window.AITKB.sb
+          .from('aitkb_members')
+          .upsert([{ email, name, role, active: true, updated_at: new Date().toISOString() }]);
+        await window.AITKB.logAudit(currentMember.email, 'upsert_member', { email, role });
+        e.target.reset();
+        loadAdminMembers();
+      });
+
+      document.getElementById('formAddBook').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const payload = {
+          id: document.getElementById('bkId').value.trim(),
+          code: document.getElementById('bkCode').value.trim(),
+          title: document.getElementById('bkTitle').value.trim(),
+          author: document.getElementById('bkAuthor').value.trim(),
+          subtitle: document.getElementById('bkSubtitle').value.trim(),
+          status: document.getElementById('bkStatus').value,
+          deck_url: document.getElementById('bkUrl').value.trim() || null,
+          summary: document.getElementById('bkSummary').value.trim(),
+          duration_min: 15,
+        };
+        const { error } = await window.AITKB.sb.from('aitkb_books').upsert([payload]);
+        if (error) {
+          alert('儲存失敗：' + error.message);
+          return;
+        }
+        await window.AITKB.logAudit(currentMember.email, 'upsert_book', { id: payload.id, title: payload.title });
+        alert('已成功新增至知識庫書單！');
+        e.target.reset();
+        await fetchBooksFromSupabase();
+        renderBooks();
+      });
+
+      async function fetchBooksFromSupabase() {
+        try {
+          const { data, error } = await window.AITKB.sb
+            .from('aitkb_books')
+            .select('*')
+            .order('sort_order', { ascending: true });
+          if (!error && data && data.length > 0) {
+            booksData = data;
+          }
+        } catch (e) {
+          console.warn('Using fallback books catalog');
+        }
+      }
+
+      async function init() {
+        const member = await window.AITKB.getCurrentMember();
+        if (!member) {
+          authGate.classList.remove('hidden');
+          appShell.classList.add('hidden');
+          return;
+        }
+        if (!member.active) {
+          authGate.classList.remove('hidden');
+          appShell.classList.add('hidden');
+          showStatus('您的帳號目前尚未開通或已被管理者停用，請聯繫管理者 davidyeh51@gmail.com。', 'error');
+          return;
+        }
+
+        currentMember = member;
+        authGate.classList.add('hidden');
+        appShell.classList.remove('hidden');
+        userNameEl.textContent = `${member.name} (${member.email})`;
+        userRoleBadge.textContent = member.isAdmin ? '管理者' : '使用者';
+        userRoleBadge.className = 'role-badge ' + (member.isAdmin ? 'admin' : 'user');
+        if (member.isAdmin) {
+          btnAdminPanel.classList.remove('hidden');
+        }
+
+        await fetchBooksFromSupabase();
+        renderBooks();
+        window.AITKB.logAudit(member.email, 'view_home', { role: member.role });
+      }
+
+      window.AITKB.sb.auth.onAuthStateChange((event) => {
+        if (event === 'SIGNED_IN') init();
+      });
+
+      init();
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 400" width="100%" height="100%" font-family="'Noto Sans TC','Inter',sans-serif">
+  <defs>
+    <marker id="simArr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#D97706"/>
+    </marker>
+  </defs>
+  <rect width="960" height="400" rx="14" fill="#F8FAFC"/>
+  <text x="32" y="34" fill="#0F1E3D" font-size="16" font-weight="800">事前沙盤推演 × 事中早期預警：用生成式 AI 在衝突爆發前挽救團隊</text>
+  <text x="32" y="54" fill="#64748B" font-size="12">整合原書 Ch 15（Smallville / Rehearsal 利益-權利-權力框架）與 Ch 16（開局 3 分鐘分裂預警＋平行世界重啟）</text>
+
+  <!-- Stage 1: Before Budget (Ch 15) -->
+  <rect x="32" y="74" width="424" height="298" rx="12" fill="#FFFFFF" stroke="#1E3A8A" stroke-width="2"/>
+  <rect x="32" y="74" width="424" height="38" rx="10" fill="#1E3A8A"/>
+  <rect x="32" y="100" width="424" height="12" fill="#1E3A8A"/>
+  <text x="50" y="99" fill="#FFFFFF" font-size="13.5" font-weight="800">階段一：投入第一筆預算前 — AI 模擬推演（Ch 15）</text>
+
+  <rect x="48" y="126" width="392" height="104" rx="8" fill="#EFF6FF" stroke="#93C5FD"/>
+  <text x="62" y="148" fill="#1E3A8A" font-size="12.5" font-weight="800">1. Smallville 生成式智能體沙盤（100～1,000 次試跑）</text>
+  <text x="62" y="168" fill="#334155" font-size="11.5">• 具備記憶、互動與高層次反思能力的 AI 替身預演協作瓶頸</text>
+  <text x="62" y="186" fill="#334155" font-size="11.5">• 情人節派對實證：無人類指令自主擴散 12 人知情、5 人出席</text>
+  <text x="62" y="204" fill="#1E3A8A" font-size="11.5" font-weight="700">→ 實務應用：上線前先測試「是否需要 PM」與潛在交接斷點</text>
+
+  <rect x="48" y="242" width="392" height="114" rx="8" fill="#FFFBEB" stroke="#FCD34D"/>
+  <text x="62" y="264" fill="#92400E" font-size="12.5" font-weight="800">2. Rehearsal 衝突陪練（「利益—權利—權力」框架）</text>
+  <text x="62" y="284" fill="#334155" font-size="11.5">• AI 提供「反事實訊息」與「快進預測」，將軟技能轉為刻意練習</text>
+  <rect x="62" y="298" width="176" height="46" rx="6" fill="#FFFFFF" stroke="#D97706"/>
+  <text x="150" y="317" text-anchor="middle" fill="#059669" font-size="15" font-weight="900">合作策略 2×</text>
+  <text x="150" y="335" text-anchor="middle" fill="#475569" font-size="10.5">採用「基於利益」頻率翻倍</text>
+  <rect x="248" y="298" width="176" height="46" rx="6" fill="#FFFFFF" stroke="#D97706"/>
+  <text x="336" y="317" text-anchor="middle" fill="#E11D48" font-size="15" font-weight="900">對抗策略 1/3</text>
+  <text x="336" y="335" text-anchor="middle" fill="#475569" font-size="10.5">採用「基於權力」大幅驟降</text>
+
+  <!-- Bridge Arrow -->
+  <line x1="456" y1="223" x2="496" y2="223" stroke="#D97706" stroke-width="3.5" marker-end="url(#simArr)"/>
+
+  <!-- Stage 2: Early Warning & Parallel Worlds (Ch 16) -->
+  <rect x="504" y="74" width="424" height="298" rx="12" fill="#FFFFFF" stroke="#059669" stroke-width="2"/>
+  <rect x="504" y="74" width="424" height="38" rx="10" fill="#059669"/>
+  <rect x="504" y="100" width="424" height="12" fill="#059669"/>
+  <text x="522" y="99" fill="#FFFFFF" font-size="13.5" font-weight="800">階段二：專案開局即預警與重啟（Ch 16）</text>
+
+  <rect x="520" y="126" width="392" height="114" rx="8" fill="#ECFDF5" stroke="#6EE7B7"/>
+  <text x="534" y="148" fill="#065F46" font-size="12.5" font-weight="800">1. 群聊語言信號早期預警（史丹佛實證）</text>
+  <text x="534" y="168" fill="#334155" font-size="11.5">• 偵測「我」vs.「我們」比例、被動否定（「是的，但是…」）與極端情緒</text>
+  <rect x="534" y="182" width="176" height="46" rx="6" fill="#FFFFFF" stroke="#059669"/>
+  <text x="622" y="201" text-anchor="middle" fill="#1E3A8A" font-size="15" font-weight="900">開局 3 分鐘 / 88%</text>
+  <text x="622" y="219" text-anchor="middle" fill="#475569" font-size="10.5">精準預警高分裂風險團隊</text>
+  <rect x="720" y="182" width="176" height="46" rx="6" fill="#FFFFFF" stroke="#059669"/>
+  <text x="808" y="201" text-anchor="middle" fill="#059669" font-size="15" font-weight="900">開局 70 秒 / 92%</text>
+  <text x="808" y="219" text-anchor="middle" fill="#475569" font-size="10.5">精準識別低風險高效團隊</text>
+
+  <rect x="520" y="252" width="392" height="104" rx="8" fill="#F1F5F9" stroke="#CBD5E1"/>
+  <text x="534" y="274" fill="#0F1E3D" font-size="12.5" font-weight="800">2. 平行世界孵化器（「後悔藥」匿名重啟）</text>
+  <text x="534" y="294" fill="#334155" font-size="11.5">• 同一批成員以隨機化名多輪試跑，與「最佳一輪重聚」擺脫壞開局</text>
+  <text x="534" y="312" fill="#334155" font-size="11.5">• 143 人實證：再次合作意願顯著提升 <tspan fill="#1E3A8A" font-weight="800">5/6 個標準差</tspan></text>
+  <text x="534" y="334" fill="#B45309" font-size="11" font-weight="700">⚠ 人本紅線：預測僅作輔助增強，切忌貼「高風險」標籤引發自證預言</text>
+</svg>

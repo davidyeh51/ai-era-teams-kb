@@ -1,0 +1,1027 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>《閃速團隊》15分鐘麥肯錫導讀簡報｜AI時代團隊知識庫</title>
+  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="stylesheet" href="../css/deck.css" />
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body class="deck-body">
+  <!-- Auth Gate (same Google OAuth protection on direct deck links) -->
+  <section id="authGate" class="auth-gate">
+    <div class="auth-card">
+      <div class="auth-eyebrow">BOOK-01 · 15-MIN MCKINSEY BRIEFING</div>
+      <h1>《閃速團隊》完整導讀簡報</h1>
+      <p>本簡報隸屬「AI時代團隊知識庫」，請先透過 Google 帳號驗證身分，即可瀏覽 18 頁完整簡報、8 張原創 SVG 圖解並同步個人書籤與團隊筆記。</p>
+      <button id="btnGoogleLogin" class="btn-google" type="button">
+        <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
+          <path fill="#4285F4" d="M23.49 12.27c0-.79-.07-1.54-.2-2.27H12v4.3h6.45a5.52 5.52 0 0 1-2.39 3.62v3h3.87c2.26-2.08 3.56-5.15 3.56-8.65z"/>
+          <path fill="#34A853" d="M12 24c3.24 0 5.95-1.07 7.94-2.91l-3.87-3c-1.07.72-2.45 1.15-4.07 1.15-3.13 0-5.78-2.11-6.73-4.96H1.27v3.1A12 12 0 0 0 12 24z"/>
+          <path fill="#FBBC05" d="M5.27 14.28A7.22 7.22 0 0 1 4.9 12c0-.79.14-1.56.37-2.28v-3.1H1.27A12 12 0 0 0 0 12c0 1.94.46 3.77 1.27 5.38l4-3.1z"/>
+          <path fill="#EA4335" d="M12 4.76c1.76 0 3.34.61 4.58 1.8l3.44-3.44C17.95 1.19 15.24 0 12 0A12 12 0 0 0 1.27 6.62l4 3.1c.95-2.85 3.6-4.96 6.73-4.96z"/>
+        </svg>
+        <span>使用 Google 帳號登入</span>
+      </button>
+      <div id="authStatus" class="auth-status"></div>
+    </div>
+  </section>
+
+  <!-- Authenticated Deck Shell -->
+  <div id="deckApp" class="hidden">
+    <header class="deck-topbar">
+      <div class="deck-nav-left">
+        <a href="../index.html" class="btn btn-ghost-dark" style="padding:6px 11px;">← 回知識庫首頁</a>
+        <div class="deck-crumb"><span>BOOK-01</span>《閃速團隊》15 分鐘麥肯錫完整簡報</div>
+      </div>
+      <div class="deck-nav-right">
+        <input id="deckSearchInput" class="deck-search-mini" type="search" placeholder="本簡報內搜尋（快捷鍵 /）" />
+        <button id="btnOverview" class="btn btn-ghost-dark" type="button" title="快捷鍵 G">⊞ 目錄總覽</button>
+        <button id="btnToggleNotes" class="btn btn-ghost-dark" type="button" title="快捷鍵 S">📝 講稿／筆記</button>
+        <button id="btnBookmark" class="btn btn-ghost-dark" type="button">☆ 收藏本頁</button>
+        <span id="deckUserPill" class="role-badge user">使用者</span>
+      </div>
+    </header>
+
+    <!-- In-deck Search Dropdown -->
+    <div id="deckSearchResults" class="hidden" style="max-width:1312px;margin:12px auto 0;background:#FFFFFF;border-radius:10px;padding:14px 18px;box-shadow:0 12px 30px rgba(0,0,0,0.35);"></div>
+
+    <main id="deckWorkspace" class="deck-workspace">
+      <div class="deck-stage-wrap">
+        <article id="slideCanvas" class="slide-canvas"></article>
+
+        <div class="deck-controls">
+          <div style="display:flex;gap:8px;">
+            <button id="btnPrev" class="btn btn-ghost-dark" type="button">← 上一頁</button>
+            <button id="btnNext" class="btn btn-accent" type="button">下一頁 →</button>
+          </div>
+          <div class="progress-track">
+            <div id="progressFill" class="progress-fill" style="width:5.5%;"></div>
+          </div>
+          <div style="font-size:13px;font-weight:700;color:#E2E8F0;">
+            <span id="slideCounter">1 / 18</span>
+            <span style="color:#94A3B8;font-weight:500;margin-left:8px;" id="slideTiming">約 0:50 / 15:00</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Side Panel: 3-Part McKinsey Speaker Notes + Supabase Team Discussion -->
+      <aside id="sidePanel" class="side-panel">
+        <div>
+          <div class="side-section-title">
+            <span>🎙 三段式麥肯錫講者備忘錄</span>
+            <span style="font-size:11px;color:#64748B;">每頁約 50 秒</span>
+          </div>
+          <div class="speaker-block">
+            <span class="speaker-label">① 本頁結論</span>
+            <div id="noteConclusion"></div>
+          </div>
+          <div class="speaker-block">
+            <span class="speaker-label">② 補充說明（原書數據與案例）</span>
+            <div id="noteEvidence"></div>
+          </div>
+          <div class="speaker-block transition">
+            <span class="speaker-label">③ 下一頁轉場</span>
+            <div id="noteTransition"></div>
+          </div>
+        </div>
+
+        <div>
+          <div class="side-section-title">
+            <span>💬 本頁團隊共學筆記（雲端同步）</span>
+            <span id="notesCount" style="font-size:11px;color:#2563EB;">0 則</span>
+          </div>
+          <div id="teamNotesList"></div>
+          <form id="formAddNote" style="display:flex;flex-direction:column;gap:8px;margin-top:8px;">
+            <textarea id="noteInput" rows="2" placeholder="記錄本頁對公司團隊的啟發或行動構想..." style="width:100%;padding:8px 10px;border-radius:8px;border:1px solid #CBD5E1;font-family:inherit;font-size:12.5px;"></textarea>
+            <button class="btn btn-primary" type="submit" style="width:100%;">💾 發布至團隊共學筆記</button>
+          </form>
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <!-- Slide Overview Modal -->
+  <div id="overviewModal" class="modal-backdrop hidden">
+    <div class="modal-card" style="max-width:960px;">
+      <div class="modal-header">
+        <h3>⊞ 《閃速團隊》18 頁簡報架構總覽（點擊跳轉）</h3>
+        <button id="btnCloseOverview" class="btn btn-outline" type="button">關閉</button>
+      </div>
+      <div id="overviewGrid" class="overview-grid"></div>
+    </div>
+  </div>
+
+  <script src="../js/supabase-client.js"></script>
+  <script>
+    const BOOK_ID = 'flash-teams';
+
+    const SLIDES = [
+      {
+        no: 1,
+        section: '封面｜EXECUTIVE COVER',
+        isCover: true,
+        title: '《閃速團隊》：AI 時代按需組建、計算驅動的彈性組織革命',
+        html: `
+          <div style="max-width:860px;">
+            <div style="display:inline-block;background:rgba(217,119,6,0.22);border:1px solid #F59E0B;color:#FCD34D;padding:5px 14px;border-radius:999px;font-size:12px;font-weight:800;letter-spacing:0.08em;margin-bottom:20px;">
+              BOOK-01 · 15 分鐘麥肯錫高階導讀簡報 · 18 頁完整版
+            </div>
+            <h1 style="font-size:42px;font-weight:900;margin:0 0 14px;line-height:1.18;letter-spacing:-0.02em;">閃速團隊 <span style="color:#FCD34D;font-weight:600;font-size:28px;">Flash Teams</span></h1>
+            <p style="font-size:20px;color:#DBEAFE;font-weight:600;margin:0 0 28px;line-height:1.5;">
+              AI 時代領導者必須從「圍繞固定團隊追求效率」，轉向「圍繞具體問題按需集結內外部專家、重新設計人機互補與隨需而變的協作結構」。
+            </p>
+            <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:24px;">
+              <div style="background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.16);border-radius:10px;padding:14px 16px;">
+                <div style="font-size:11px;color:#93C5FD;font-weight:700;">原著作者（史丹佛大學）</div>
+                <div style="font-size:14.5px;font-weight:800;margin-top:4px;">梅利莎·瓦倫丁（管理學）<br/>邁克爾·伯恩斯坦（計算機科學）</div>
+              </div>
+              <div style="background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.16);border-radius:10px;padding:14px 16px;">
+                <div style="font-size:11px;color:#93C5FD;font-weight:700;">研究基礎與出版</div>
+                <div style="font-size:14.5px;font-weight:800;margin-top:4px;">10 年史丹佛實驗室實證<br/>湛廬文化 · 譯者：徐中</div>
+              </div>
+              <div style="background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.16);border-radius:10px;padding:14px 16px;">
+                <div style="font-size:11px;color:#FCD34D;font-weight:700;">管理者核心角色轉型</div>
+                <div style="font-size:14.5px;font-weight:800;margin-top:4px;">從「監督一群人」<br/>升級為「協作的設計者」</div>
+              </div>
+            </div>
+          </div>
+        `,
+        notes: {
+          conclusion: '《閃速團隊》不是單純的遠距辦公技巧書，而是史丹佛管理學與計算機科學跨界十年、重新定義 AI 時代「團隊邊界與協作邏輯」的實戰藍圖。',
+          evidence: '瓦倫丁研究急診室陌生醫護瞬間協作，伯恩斯坦研究眾包與計算系統，兩人聯手提出「決策四問」：需要什麼專業？內外部如何調用？人與 AI 如何分工？誰對決策負責？',
+          transition: '接下來我們先用一頁全書架構圖，鳥瞰這本書 17 章如何從「經濟學起點」一路疊加到「六大 AI 引擎」。',
+        },
+      },
+      {
+        no: 2,
+        section: '全書架構圖｜BOOK ARCHITECTURE',
+        title: '全書以「交易成本趨零」為起點，透過「組織機制創新 × 六大 AI 原則」重構未來團隊',
+        html: `
+          <div class="svg-frame">
+            <img src="../assets/svg/svg-01-book-architecture.svg" alt="閃速團隊全書架構圖" />
+          </div>
+          <div class="takeaway-bar">
+            <strong>架構精髓：</strong>第一部分（Ch 01–11）證明「陌生人也能靠角色與源代碼機制高效配合」，第二部分（Ch 12–17）進一步導入 AI 算力進行匹配、組裝、微干預、推演與預警。
+          </div>
+        `,
+        notes: {
+          conclusion: '全書結構嚴密分成兩大篇：前半部打通「組織與協作機制」，後半部裝上「六大 AI 算力引擎」，最後以「超越身臨其境」收尾。',
+          evidence: '很多企業導入 AI 失敗，是因為只把 AI 疊加在僵化的 19 世紀部門牆上；本書強調必須先重塑「角色清晰度、源代碼思維、鳥瞰領導」，AI 才能真正釋放倍數效能。',
+          transition: '讓我們進入第一章，看看為什麼「閃速團隊」在過去不可能存在，今天卻成為必然趨勢。',
+        },
+      },
+      {
+        no: 3,
+        section: 'Ch 01｜範式轉移與經濟學起點',
+        title: '當 AI 與平台將交易成本壓至趨近於零，單一決策者 6 週即可集結 30 人專家團落地複雜系統',
+        html: `
+          <div class="svg-frame">
+            <img src="../assets/svg/svg-02-transaction-cost-shift.svg" alt="科斯交易成本轉移對比圖" />
+          </div>
+          <div class="grid-3">
+            <div class="mck-card">
+              <h4>科斯交易成本轉折點</h4>
+              <p style="margin:0;font-size:13px;color:#334155;">企業之所以存在，是為降低市場搜尋與簽約成本；當平台、公開報價與 AI 將交易成本壓至趨零，工作自然流向按需市場。</p>
+            </div>
+            <div class="mck-card gold">
+              <h4>馬克醫生 6 週奇蹟</h4>
+              <p style="margin:0;font-size:13px;color:#334155;">急診科醫生零工程背景，靠 Foundry 召喚全球 <strong>30+ 名</strong>專家，6 週建成符合 <strong>HIPAA</strong> 隱私之救護車／急診室創傷系統。</p>
+            </div>
+            <div class="mck-card">
+              <h4>無專用軟體也能起步</h4>
+              <p style="margin:0;font-size:13px;color:#334155;">埃森哲工程師以 Basecamp、Trello、Slack、Box 模擬 Foundry，以預期 <strong>1/8 成本</strong>完成研討會門戶；大企業已全面採用 Upwork、Catalant、Gigster、A.Team。</p>
+            </div>
+          </div>
+        `,
+        notes: {
+          conclusion: '閃速團隊的核心驅動力是經濟學底層變革：交易成本趨近於零，使組織邊界得以彈性伸縮。',
+          evidence: '格里·戴維斯研究指出 1996–2015 年美國上市公司從 8,000 家縮至 4,000+ 家；微軟、愛彼迎、史丹佛大學與埃森哲都已運用按需專家網絡交付複雜專案。',
+          transition: '既然外部與內部專家已觸手可及，管理者第一個要翻轉的心智模式是什麼？來看第 2 章。',
+        },
+      },
+      {
+        no: 4,
+        section: 'Ch 02｜專家豐裕思維',
+        title: '從「專家稀缺」轉向「專家豐裕」：將招募從 14–25 天壓縮至 14–25 分鐘，並善用 1 天原型止損',
+        html: `
+          <div class="grid-2">
+            <div class="mck-card">
+              <h4>五大高適用數位專業領域（電腦可遠距交付）</h4>
+              <ul>
+                <li><strong>軟件開發：</strong>必須寫清需求與原型（如聘資深 React 工程師做代碼審查）；需求模糊必致返工。</li>
+                <li><strong>視覺設計（1天止損法）：</strong>同時聘 <strong>3 位</strong>設計師 1 天出視覺原型，快速驗證構想不佳並及時止損。</li>
+                <li><strong>商業／財務／戰略：</strong>Catalant 迅速組建麥肯錫＋玩具反斗城＋亞馬遜 3 人組；1 天找到兼職 CFO、1 週建財務模型。</li>
+                <li><strong>創意寫作與視頻：</strong>4 人組（編劇／插畫／動畫／配音）數日交片；風格描述須精準。</li>
+                <li><strong>AI 與數據科學：</strong>透過 Scale AI、Appen、AMT 按需完成數據標註與模型開發。</li>
+              </ul>
+            </div>
+            <div class="mck-card gold">
+              <h4>不只向外找：打造「內部閃速團隊」</h4>
+              <ul>
+                <li><strong>跨部門會診：</strong>學術癌症中心依病例臨時調集腫瘤、疼痛、皮膚、營養與社工會診數分鐘。</li>
+                <li><strong>Atlassian 借調制：</strong>產品營銷臨時借調至營銷分析，打破部門穀倉。</li>
+                <li><strong>Meta 黑客月（Hackamonth）：</strong>工程師定期跨組輪崗，建立內部流動專家網。</li>
+                <li><strong>主動點名邀請：</strong>發佈需求外，務必主動搜尋並點名邀請頂尖專家，切忌被動苦等。</li>
+              </ul>
+            </div>
+          </div>
+          <div class="takeaway-bar">
+            <strong>適用邊界提醒：</strong>凡須線下實體操作（空調維修、樹藝師）或長期固定綁定崗位非主力適用區；數位可交付知識工作則全面適用「專家豐裕」策略。
+          </div>
+        `,
+        notes: {
+          conclusion: '企業不必什麼專家都全職養在編制內；凡電腦可交付的工作，皆應改採「專家豐裕」思維，1 天視覺原型即可低成本試錯。',
+          evidence: '美國企業填補新職位平均耗時 14–25 天，閃速團隊壓縮至 14–25 分鐘；瓦倫丁甚至在 80 分鐘課堂上就讓學生即時聘請設計師完成團隊標誌。',
+          transition: '問題來了：把一群素未謀面的專家在 15 分鐘內拉進同一個群組，沒有數月磨合期，為什麼不會一團混亂？第 3 章揭曉答案。',
+        },
+      },
+      {
+        no: 5,
+        section: 'Ch 03｜角色即算法',
+        title: '陌生專家跳過數月磨合期的核心機制，是「角色清晰度」與「單一信息源（SSOT）」動態文檔',
+        html: `
+          <div class="grid-3">
+            <div class="mck-card">
+              <h4>行業借鑑：靠角色瞬間協同</h4>
+              <ul>
+                <li><strong>曼谷電影劇組：</strong>起重機故障時，瑞士攝影師、泰國器械組與燈光師依行業角色共識瞬間聯動。</li>
+                <li><strong>醫院急診室：</strong>陌生醫護依進入順序分工（1氣道、2按壓、3靜脈、4轉運），先救人再自我介紹。</li>
+                <li><strong>警訊：</strong>AI 衝擊會打破舊角色共識（如電子書衝擊出版業），因此更須顯性定義角色。</li>
+              </ul>
+            </div>
+            <div class="mck-card gold">
+              <h4>角色清晰度取代微觀管理</h4>
+              <ul>
+                <li><strong>角色探索偏差：</strong>新人會本能依自身專業解讀模糊任務（「設計師就是愛設計」，只求郵件標題卻做出互動 PDF）。</li>
+                <li><strong>聘前即定接口：</strong>在招募階段即明示「職責邊界＋匯報線＋上下游交接」，不等人齊再開會協商。</li>
+                <li><strong>統一標準：</strong>同稱「前端工程師」，大廠與自學者對文檔與註釋標準迥異，須明文化。</li>
+              </ul>
+            </div>
+            <div class="mck-card emerald">
+              <h4>LIOs 異步協作三大鐵律</h4>
+              <p style="font-size:12px;color:#065F46;margin:0 0 6px;">（GitHub / Atlassian / Dropbox 500 人遠距實證）</p>
+              <ul>
+                <li><strong>單一信息源（SSOT）：</strong>集中、權威、可全局搜尋的唯一真相庫。</li>
+                <li><strong>可審計決策軌跡：</strong>記錄備選方案、變更依據與審批。</li>
+                <li><strong>授權式自主決策：</strong>有權先決策並留痕，新資訊出現再回看修訂。</li>
+              </ul>
+            </div>
+          </div>
+          <div class="takeaway-bar">
+            <strong>核心洞見：</strong>把協調從「反覆私訊問人（去看文檔！）」轉化為「直接對齊角色圖譜與 SSOT」，再用生成式 AI 自動轉錄與更新決策紀要。
+          </div>
+        `,
+        notes: {
+          conclusion: '閃速團隊用「角色清晰度」替代傳統團隊長達數月的「人際磨合期」。',
+          evidence: '倫敦大學學院 Jen Rhymer 研究無固定辦公地點組織（LIOs）發現，GitHub、Atlassian 與 Dropbox 能讓 500 名遠距員工高效協作，靠的正是 SSOT 文檔與可審計決策軌跡。',
+          transition: '角色定義清楚後，該怎麼在十幾分鐘內既快又準地招到對的人，還不會踩到搶單腳本與風格不合的雷？來看第 4 章。',
+        },
+      },
+      {
+        no: 6,
+        section: 'Ch 04｜極速招聘與新人融入',
+        title: '結構化招聘啟事與「預審專家池＋匹配模式」雙軌並進，可在中位數 14 分鐘兼顧速度與品質',
+        html: `
+          <div class="grid-2">
+            <div class="mck-card">
+              <h4>1. 寫好招聘啟事，比「招誰」更能決定成敗</h4>
+              <ul>
+                <li><strong>Upwork 數百萬條數據實證：</strong>客戶能否寫清專案範圍（精選 <strong>3–5 項</strong>必備技能、明確工時門檻與交付物），對成敗的影響不亞於承包方素質。</li>
+                <li><strong>風格適配標籤（A.Team 經驗）：</strong>初創圈出身的 AI 專家常與正式大企業水土不服，須額外蒐集管理經驗、自主性與規範遵循度標籤。</li>
+                <li><strong>警惕黑箱算法偏見：</strong>亞馬遜技術招聘算法曾因歷史樣本歧視女性、司機自動解僱系統忽視現實阻礙——不能完全放任黑箱淘汰人才。</li>
+              </ul>
+            </div>
+            <div class="mck-card gold">
+              <h4>2. 「申請建池 → 匹配秒招」雙軌招募模型</h4>
+              <table class="mck-table" style="margin-top:6px;">
+                <thead><tr><th>模式</th><th>運作方式</th><th>適用情境與風險</th></tr></thead>
+                <tbody>
+                  <tr><td><strong>申請模式</strong><br/>＋付費試做</td><td>審核履歷、面試前列，或付費請 3–4 人做小任務擇優</td><td>建立高頻角色之<strong>預審專家池（人才雲）</strong>，把關品質與時區</td></tr>
+                  <tr><td><strong>匹配模式</strong><br/>（招聘大廳）</td><td>向預審池自動派單，先到先得即時開工</td><td>Foundry 實證中位數 <strong>14 分鐘</strong>到位；嚴防外部腳本搶單</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <div class="takeaway-bar">
+            <strong>實操口訣：</strong>平時用「申請模式＋小型付費試做」養好預審專家池；戰時對池內專家開啟「匹配模式」，實現分鐘級極速徵召。
+          </div>
+        `,
+        notes: {
+          conclusion: '14 分鐘極速招募不是靠運氣海撈，而是靠「結構化需求書」加上「預先審核的專家池」。',
+          evidence: 'Gigster 用小型測試維持精選庫；埃森哲托里恩·戴爾藉此數週集結 30 位專家，比傳統招募第一位正職還快，成本僅 1/8。',
+          transition: '人招進來了，如果大家各自用不同的聊天室與雲端硬碟，照樣一盤散沙。第 5 章談如何設計「讓專業行為自然發生」的協作環境。',
+        },
+      },
+      {
+        no: 7,
+        section: 'Ch 05｜理順團隊協作環境',
+        title: '做好開工啟動與共享工作站設計，能縮短 40% 交付時間並激發跨角色親社會補位',
+        html: `
+          <div class="svg-frame">
+            <img src="../assets/svg/svg-03-foundry-timeline.svg" alt="Foundry 按角色展開協作時間線" />
+          </div>
+          <div class="grid-2">
+            <div class="mck-card emerald">
+              <h4>急診室空間與隊列實驗（瓦倫丁實證）</h4>
+              <ul>
+                <li><strong>共享工作站：</strong>不增人、不加訓，僅將醫護集中於共享空間，患者離院時間縮短 <strong>40%</strong>、士氣大升。</li>
+                <li><strong>專屬隊列 vs. 集中隊列：</strong>「集中隊列」變相獎勵拖慢；「專屬隊列」綁定共同交付，逼出緊密協作與集體擔責。</li>
+              </ul>
+            </div>
+            <div class="mck-card">
+              <h4>四項團隊凝聚力環境設計（哈克曼原則）</h4>
+              <ul>
+                <li><strong>做好團隊啟動（Good Kickoff）：</strong>開工前鎖定單一工具鏈，避免花好幾天整合 Slack/Teams/Drive。</li>
+                <li><strong>四大策略：</strong>① 獎勵團隊共同里程碑 ② 公開認可跨角色補位（親社會行為）③ 落實閉環溝通 ④ 建構虛擬共享工作站。</li>
+              </ul>
+            </div>
+          </div>
+        `,
+        notes: {
+          conclusion: '優秀的團隊行為不是靠說教，而是靠「環境與機制設計」讓補位與負責自然發生。',
+          evidence: '原書圖 5-1 展示 Foundry 如何按角色展開時間線與任務相依性，讓新成員入職 1 分鐘看懂全局；Gigster 創始人特別強調「做好啟動」可杜絕領完首期款就失蹤的漏洞。',
+          transition: '但再完美的開工時間線，進到複雜專案第一天就會被現實打臉。第 6 章揭示為何固定工作流必然失效。',
+        },
+      },
+      {
+        no: 8,
+        section: 'Ch 06｜動態適應：核心履約力',
+        title: '複雜專案從第一天起就會偏離計畫，必須捨棄寫死工作流、將專家佈建為分散式「放哨雷達」',
+        html: `
+          <div class="grid-3">
+            <div class="mck-card">
+              <h4>「精確指令挑戰」的啟示</h4>
+              <p style="font-size:13px;color:#334155;margin:0 0 8px;">父親刻板照兒子的三明治說明，把未開蓋的果凍罐直接往麵包上蹭——證明文字指令永遠藏滿隱含假設。</p>
+              <p style="font-size:12.5px;color:#1E3A8A;font-weight:700;margin:0;">→ 早期固定順序工作流在工程師提議換語言後瞬間報廢，全員退回混亂聊天。</p>
+            </div>
+            <div class="mck-card gold">
+              <h4>人類適應的雙重認知陷阱</h4>
+              <ul>
+                <li><strong>個體盲視（注意力挑戰）：</strong>緊盯 9 個杯子下的巧克力，會完全忽略闖入的鴨子與變色的杯子。</li>
+                <li><strong>群體漏訊（隱藏檔案練習）：</strong>6 人分持關鍵線索，常因社會過程未寫入共享文檔而導致決策失誤。</li>
+              </ul>
+            </div>
+            <div class="mck-card emerald">
+              <h4>過程知識光譜（艾米·埃德蒙森）</h4>
+              <ul>
+                <li><strong>常規可預測端：</strong>適用 SOP 與檢核清單。</li>
+                <li><strong>新穎高不確定端（閃速團隊主場）：</strong>將各領域專家視為分散式<strong>「放哨雷達」</strong>，持續監測變化並回傳整合。</li>
+              </ul>
+            </div>
+          </div>
+          <div class="takeaway-bar">
+            <strong>關鍵轉折：</strong>既然固定工作流會綁死團隊、純靠聊天又會亂成一團，我們需要一種「既能隨時改結構，又能讓全員即時同步」的軟體機制——這正是第 7 章的源代碼思維。
+          </div>
+        `,
+        notes: {
+          conclusion: '複雜創新專案的本質是「從第一天就偏離原定計畫」，履約力不在於不犯錯，而在於動態適應的速度。',
+          evidence: '作者在早期實驗中嘗試用嚴格依賴圖綁定 UI→工程→UX，結果一開工就被更佳技術方案推翻，迫使團隊重新思考如何讓結構本身可演化。',
+          transition: '如何讓 30 人的團隊結構每天都能安全地微調，卻不會陷入無止境的拉群開會？來看全書最精彩的「源代碼思維」。',
+        },
+      },
+      {
+        no: 9,
+        section: 'Ch 07｜源代碼思維',
+        title: '把組織架構當作「可版本控制的源代碼」，以拉取請求（PR）實現日均 4 次的有序進化',
+        html: `
+          <div class="svg-frame">
+            <img src="../assets/svg/svg-04-pull-request-evolution.svg" alt="源代碼思維與拉取請求進化流程" />
+          </div>
+          <div class="grid-2">
+            <div class="mck-card">
+              <h4>實戰縮影：25 分鐘動態補位</h4>
+              <p style="margin:0;font-size:13px;color:#334155;">UI 專家薩比娜被誤派 UX 任務，經理布魯克不到 1 小時建分支糾偏並發 PR 招募 UX，<strong>25 分鐘</strong>招到斯洛文尼亞的馬丁；馬丁完工後再「自下而上」提 PR 為自己加開後續任務。</p>
+            </div>
+            <div class="mck-card gold">
+              <h4>治理邊界：別讓「敏捷」變成「折騰」</h4>
+              <p style="margin:0;font-size:13px;color:#334155;">微小錯誤直接修復免走流程；涉及資源、角色或交接者一律走 PR 審批同步。仍須做好基線規劃，避免無計畫地頻繁更動引發一線反感。</p>
+            </div>
+          </div>
+        `,
+        notes: {
+          conclusion: '借鑑 Git 的「分支→編輯→PR→審核→合併」，讓組織結構本身成為可追蹤、可審批、自動同步的活代碼。',
+          evidence: '史丹佛三個 6 週實驗顯示，中位數每日合併 4 次 PR（馬克團隊 6 週調整超 300 次），且 68% 來自中層、22% 來自一線自下而上，證明組織真正具備了自我修正能力。',
+          transition: '看到 68% 的變革來自中層管理，就引出一個關鍵問題：閃速團隊是不是不需要中層與層級了？第 8、9 章給出反直覺答案。',
+        },
+      },
+      {
+        no: 10,
+        section: 'Ch 08–09｜鳥瞰領導與連接點網絡',
+        title: '閃速團隊仍需有效層級：管理者以「鳥瞰視角」兜底剩餘複雜度，並居於「連接點」聯動全局',
+        html: `
+          <div class="grid-2">
+            <div class="mck-card">
+              <h4>Ch 08｜鳥瞰式領導：頂級團隊的差距不在能力，而在協作</h4>
+              <ul>
+                <li><strong>視角差與剩餘複雜度：</strong>一線專家專注細節，經理以鳥瞰視角兜底合約外雜務（缺勤、資源衝突、社媒註冊、臨時設「首席詩歌官」）。</li>
+                <li><strong>SOW 轉譯：</strong>密集提問將客戶模糊願景轉為清晰角色與交付物（Stage 4 開發者大會成功關鍵）。</li>
+                <li><strong>黏合劑（Gigster 6 隊研究）：</strong>成功經理堅守公共頻道、親自核對設計與開發之<strong>交接時機與版本</strong>、明定每個里程碑直接負責人。</li>
+              </ul>
+            </div>
+            <div class="mck-card gold">
+              <h4>Ch 09｜組織進化論：「連接點位置」與有效層級</h4>
+              <ul>
+                <li><strong>反對極端扁平：</strong>谷歌拉裡·佩奇曾讓 <strong>100 名</strong>工程師直報一人，結果幾乎無法開工（鮑勃·薩頓：須區分「協調層級」與「尊卑侮辱」）。</li>
+                <li><strong>連接點（Linking Pin）：</strong>30 人閃電組織 Slack 分析證實，最具影響力者緊密連結「其他管理者」（如工程師史蒂夫憑連接點逆襲救回 4 週專案）。</li>
+                <li><strong>跨組適變兩步法：</strong>① <strong>把點連起來</strong>（如醫院地下室積水數分鐘拉齊全組）② <strong>重協商具體承諾</strong>（帶約束提問暴露上下游依賴）。</li>
+              </ul>
+            </div>
+          </div>
+          <div class="takeaway-bar">
+            <strong>管理啟示：</strong>消失的中層主管將以「閃速專案經理」回歸——核心價值不是發號施令，而是轉譯 SOW、把關交接與串聯跨組依賴。
+          </div>
+        `,
+        notes: {
+          conclusion: '閃速團隊絕非無政府主義；高度不確定性反而更需要具備「鳥瞰視角」與「連接點能力」的有效層級。',
+          evidence: '史丹佛 Katharina Lix 對 Gigster 3 成 3 敗團隊的文本剖析，以及癌症中心「實驗室提速反而塞爆診所」的連鎖失衡案例，都證明跨組協調必須由連接點管理者主動拉齊。',
+          transition: '當遠距協作難免發生誤解、進度延誤或規則爭議時，管理者該如何修復信任而不把專家逼走？來看第一部分壓軸的 Ch 10–11。',
+        },
+      },
+      {
+        no: 11,
+        section: 'Ch 10–11｜協作修復與透明規則',
+        title: '棄用「權力錯覺」懲罰，改採「非責難式協作修復、後臺修復」與開源透明評分防範聲譽膨脹',
+        html: `
+          <div class="grid-2">
+            <div class="mck-card">
+              <h4>Ch 10｜別問「誰負責」，要問「如何解決」</h4>
+              <ul>
+                <li><strong>Upwork 成敗分水嶺：</strong>失敗專案的問題並未更嚴重，純粹差在是否濫用「權力錯覺」（拒付 $1500、提爭議 $511、威脅差評導致棄單）。</li>
+                <li><strong>非責難式修復三策略：</strong>① 針對具體任務反饋（對事不對人）② 批評與表揚並用 ③ 共同擔責（預付款／獎金傳遞信任）。</li>
+                <li><strong>後臺修復（Backstage Repair）：</strong>敏感失誤退入私訊柔性調整（如私請寫作者改稿、提醒刪錯訊息），保全專業體面。</li>
+              </ul>
+            </div>
+            <div class="mck-card gold">
+              <h4>Ch 11｜透明規則：破解「90% 五星」聲譽膨脹</h4>
+              <ul>
+                <li><strong>MIT 十年研究警訊：</strong>平台五星評分從 <strong>33% 飆至近 90%</strong>，評分失真；應善用「前 1% 專家審核」與「迴旋鏢效應」。</li>
+                <li><strong>不透明算法之害：</strong>隱藏指標與不定時更新會逼出高績效專家的「風險規避」（減少接單）。</li>
+                <li><strong>標竿作法：</strong><strong>B12</strong> 用「一張幻燈片」實測數據坦誠溝通 AI 影響；<strong>Gigster Karma</strong>（18 個月／800+ 人）開源計分代碼，證實透明規則比主觀人治更受信任。</li>
+              </ul>
+            </div>
+          </div>
+          <div class="takeaway-bar">
+            <strong>第一部分總結：</strong>組織機制就緒後，我們正式進入第二部分（Ch 12–17）——看 AI 如何接管匹配、架構設計、協作調優、沙盤推演與風險預警。
+          </div>
+        `,
+        notes: {
+          conclusion: '線上協作缺乏面對面語氣線索，懲罰只會引爆棄單；唯有「非責難＋後臺修復＋開源透明規則」，才能把外部僱傭兵轉化為並肩作戰的戰友。',
+          evidence: '馬克追查 GPS 卡關一週不苛責、終由葡萄牙工程師打通追蹤猶他州救護車；B12 與 Catalant 透過定期雙向全體會議建立大網絡中的小社區歸屬感。',
+          transition: '第一部分奠定了組織基石；接下來進入第二部分六大 AI 原則——第 12 章：AI 如何幫你「一次招募整支團隊」？',
+        },
+      },
+      {
+        no: 12,
+        section: 'Ch 12｜AI 原則一：AI 閃速匹配',
+        title: '從「一次聘一人」躍升為「一次性招募整支團隊」，多目標加權匹配讓任務產出與點擊率翻倍',
+        html: `
+          <div class="svg-frame">
+            <img src="../assets/svg/svg-05-team-matching-matrix.svg" alt="AI閃速匹配多目標加權評分矩陣" />
+          </div>
+          <div class="grid-2">
+            <div class="mck-card">
+              <h4>破解「智商悖論」與組合爆炸</h4>
+              <p style="margin:0;font-size:13px;color:#334155;">卡內基梅隆（Anita Woolley）與密歇根（Scott Page）證實：群體互動與多樣性勝過個體智商。透過<strong>貪心算法</strong>（先定錨點）與<strong>隨機搜索</strong>在 9.71×10²⁰ 組合中求解。</p>
+            </div>
+            <div class="mck-card gold">
+              <h4>AI 招聘「紅線」三大障礙</h4>
+              <p style="margin:0;font-size:13px;color:#334155;">① 人為操弄偏好導致<strong>缺乏多樣性的隔離團隊</strong> ② 算法不透明引發反感 ③ 目標權重本質上是領導力決策，必須公開定義。</p>
+            </div>
+          </div>
+        `,
+        notes: {
+          conclusion: 'AI 閃速匹配同時優化個人聲譽成本與團隊熟悉度、多樣性、時區重疊，並乘以接受概率，讓組建速度快 5 倍、產出與廣告點擊率雙雙翻倍。',
+          evidence: '原書表 12-1 中 A+B 總分 69.1 勝過低成本但零默契的 B+C (67.0) 與高默契但零多樣性的 A+C (63.6)；Huddler 200+ 人實驗中，2/3 工作者更願與同批人再共事。',
+          transition: '人配好了，團隊結構本身能不能也像積木一樣讓 AI 自動組裝並預測風險？來看第 13 章「組織樂高」。',
+        },
+      },
+      {
+        no: 13,
+        section: 'Ch 13｜AI 原則二：組織樂高',
+        title: '將任務與角色拆解為標準化「組織樂高」與 TeamHub 模板庫，讓 AI 自動組裝並預警架構風險',
+        html: `
+          <div class="svg-frame">
+            <img src="../assets/svg/svg-06-org-lego-pipeline.svg" alt="組織樂高標準化任務積木與AI模擬器" />
+          </div>
+          <div class="grid-2">
+            <div class="mck-card">
+              <h4>閃速團隊的 DNA：從沉澱數據開始</h4>
+              <p style="margin:0;font-size:13px;color:#334155;">將人員、專案、客戶需求以標籤建立關聯，並記錄交付質量、準時率、壓力與滿意度，參考 MIT《流程手冊》建構組織專屬 <strong>TeamHub</strong>（類似 Spotify 彙總模式而不洩密）。</p>
+            </div>
+            <div class="mck-card emerald">
+              <h4>雙速落地路徑（不需資工博士）</h4>
+              <p style="margin:0;font-size:13px;color:#334155;"><strong>保守起步：</strong>像 Google 搜尋一樣檢索內部模板（如「GTM 3人團隊」）並微調；<strong>進階演進：</strong>由 AI 串聯輸入/輸出積木並用管理模擬器預警結構瓶頸。</p>
+            </div>
+          </div>
+        `,
+        notes: {
+          conclusion: '當團隊結構被拆解為標準輸入、角色、耗時與輸出的「組織樂高」，AI 就能像拼積木一樣自動生成架構並預告耗時與勝率。',
+          evidence: 'Gigster 標記了約 120 個常見功能標籤，客戶一簽約即自動部署代碼、開 Slack 與徵召專家；B12 也建立了內部閃速團隊模板庫。',
+          transition: '團隊上線開工後，AI 能不能即時介入優化團隊的互動與創造力，而又不會變成令人厭煩的微觀控制狂？第 14 章揭曉關鍵。',
+        },
+      },
+      {
+        no: 14,
+        section: 'Ch 14｜AI 原則三：優化團隊協作表現',
+        title: '結合「時間受限多臂老虎機（DreamTeam）」與「半開放網絡輪換」，節奏化微干預讓績效躍升 38%–46%',
+        html: `
+          <div class="svg-frame">
+            <img src="../assets/svg/svg-07-dreamteam-nudge-curve.svg" alt="DreamTeam五維結構與項目中期倒U形曲線" />
+          </div>
+          <div class="grid-2">
+            <div class="mck-card">
+              <h4>個性化微助推（Nudge）實證</h4>
+              <ul>
+                <li><strong>Perceptyx 財富 500 強：</strong>傳統 L&D 參與率僅 <strong>7%</strong>，導入情境助推後飆升至 <strong>83%</strong>。</li>
+                <li><strong>Humu 5,000 人呼叫中心 RCT：</strong>每日微助推提升生產力 <strong>8%</strong>。</li>
+                <li><strong>前 10 分鐘黃金發言窗：</strong>系統會前提醒主管提前預告並於開場邀請初級成員發言。</li>
+              </ul>
+            </div>
+            <div class="mck-card gold">
+              <h4>Hive 網絡輪換：半開放創意網絡</h4>
+              <ul>
+                <li><strong>雙目標平衡：</strong>既保留核心穩定避免變成無從磨合的「意大利麵網絡」，又定期輪換連接遠距節點注入新視角。</li>
+                <li><strong>實證：</strong>Mozilla 100+ 人無障礙工作坊與 Hive 115 人對照實驗中，網絡輪換組在最高分創意提案佔壓倒性優勢。</li>
+              </ul>
+            </div>
+          </div>
+        `,
+        notes: {
+          conclusion: 'AI 優化協作的精髓是「低干擾、節奏化微助推」：無節奏狂發建議會壓垮團隊，唯有順應項目中期倒 U 形窗口才能創造 38%–46% 績效躍升。',
+          evidence: '史丹佛 DreamTeam 實驗（135 人／35 隊）證實，純人類決策會「探索不足」，AI 無節奏組會「建議過載」，唯獨「AI 節奏控制組」顯著勝出。',
+          transition: '除了事中調優，我們能不能更進一步——在「花第一塊錢之前」就先預演團隊會不會吵架，甚至開工 3 分鐘就知道會不會散夥？來看 Ch 15–16。',
+        },
+      },
+      {
+        no: 15,
+        section: 'Ch 15–16｜AI 模擬推演與早期預警',
+        title: '投入預算前先用生成式智能體沙盤預演並陪練衝突，開局 3 分鐘即能以 88% 準確率預警團隊分裂',
+        html: `
+          <div class="svg-frame">
+            <img src="../assets/svg/svg-08-ai-simulation-early-warning.svg" alt="AI模擬推演與早期預警系統" />
+          </div>
+          <div class="grid-2">
+            <div class="mck-card">
+              <h4>話語多樣性監控（Gigster 100+ 隊實證）</h4>
+              <p style="margin:0;font-size:13px;color:#334155;">AI 即時區分任務屬性：<strong>構思／排障期</strong>需要高度發散語言；<strong>衝刺規劃／協調期</strong>則需要高度趨同語言，偏離即提醒校準。</p>
+            </div>
+            <div class="mck-card gold">
+              <h4>實務警覺：LLM 盲點與人本紅線</h4>
+              <p style="margin:0;font-size:13px;color:#334155;">模擬智能體可能過度友善或刻薄，僅作概率排查而非必然現實；早期預警必須私下協助經理柔性和解，嚴禁貼「高風險」標籤造成自證預言。</p>
+            </div>
+          </div>
+        `,
+        notes: {
+          conclusion: '生成式 AI 讓組織第一次擁有「事前沙盤推演＋衝突刻意練習」與「事中 3 分鐘早期預警＋匿名平行世界後悔藥」。',
+          evidence: 'Smallville 情人節派對 12 人擴散；Rehearsal 40 人實驗合作策略翻倍、權力對抗降至 1/3；史丹佛預警 3 分鐘 88%／70 秒 92%；平行世界 143 人實驗讓再合作意願提升 5/6 標準差。',
+          transition: '當 AI 引擎如此強大，甚至開始接管「分配工作」時，我們必須面對最嚴肅的倫理與永續命題——第 17 章。',
+        },
+      },
+      {
+        no: 16,
+        section: 'Ch 17｜永續生態與治理底線',
+        title: '電腦正在成為「分配工作的工具」，必須結合公平報酬、便攜福利、微型實習與專業行會防範數字血汗工廠',
+        html: `
+          <div class="grid-3">
+            <div class="mck-card">
+              <h4>四大系統性危害（宏觀背景）</h4>
+              <p style="font-size:12px;color:#64748B;margin:0 0 6px;">美國 38% 人口曾自由職業（$1.25 兆）；20% 崗位可外包</p>
+              <ul>
+                <li><strong>剋扣工資：</strong>拖延、拒付與無償修改。</li>
+                <li><strong>起步困難：</strong>無評分難獲初單死循環。</li>
+                <li><strong>職業階梯斷裂：</strong>只按目標計時，缺乏培養。</li>
+                <li><strong>士氣疏離：</strong>重演 19 世紀計件工剝削。</li>
+              </ul>
+            </div>
+            <div class="mck-card emerald">
+              <h4>從「數字集市」到「專業行會」</h4>
+              <ul>
+                <li><strong>Fair Work：</strong>改設目標時薪，按實際耗時自動補差額。</li>
+                <li><strong>Alia 便攜福利：</strong>按比例抽資存入跟隨個人的福利池。</li>
+                <li><strong>微型實習：</strong>導師拆檢核點帶新人（Upwork <strong>25%</strong> 任務適用）。</li>
+                <li><strong>眾包行會：</strong>同行雙盲認證分級（<strong>15,000+</strong> 任務實證勝過接受率）。</li>
+              </ul>
+            </div>
+            <div class="mck-card gold">
+              <h4>代碼無法單獨兼顧公平</h4>
+              <ul>
+                <li><strong>開源慘案：</strong>非營利公平平台開源後，竟遭競品刪除公平機制低價搶市致倒閉。</li>
+                <li><strong>雙軌必行：</strong>技術機制必須搭配國家法規底線（歐盟《平台工作者指令》、美國勞工部規則）與「蹦床資本主義」社會安全網。</li>
+              </ul>
+            </div>
+          </div>
+          <div class="takeaway-bar">
+            <strong>北極星目標：</strong>打造讓頂尖專家「主動優先選擇」、而非傳統就業落空後無奈退路的良性工作生態（如好萊塢雖為臨時項目制，但靠強大工會保障專業尊嚴）。
+          </div>
+        `,
+        notes: {
+          conclusion: '企業若把閃速團隊當作壓榨低薪外包的工具，終將失去頂尖專家；唯有兼顧公平計酬、成長階梯與行會尊嚴，生態才可持續。',
+          evidence: '史丹佛 Daemo 支援 SQuAD 2.0、微型實習 1 週交付互動網店、We Are Dynamo 撰寫 23 頁道德研究指南獲大學 IRB 採納。',
+          transition: '最後，讓我們把 17 章的論證脈絡串成一條完整戰略線，進入結語「超越身臨其境」。',
+        },
+      },
+      {
+        no: 17,
+        section: '全書脈絡與結語｜BEYOND BEING THERE',
+        title: '別用 21 世紀的頂級算力管理 19 世紀鐵路組織：以「超越身臨其境」五大支柱搶跑下一個 20 年',
+        html: `
+          <div class="grid-2">
+            <div class="mck-card navy">
+              <h4>為什麼不能只做「線上版面對面」？</h4>
+              <ul>
+                <li><strong>鐵路組織遺毒：</strong>把舊組織圖搬到 Zoom，宛如「最強賽車引擎配家用車底盤」。</li>
+                <li><strong>物理光速極限：</strong>跨美東西岸網路延遲約 <strong>75 毫秒</strong>，注定破壞面對面輪流節奏；虛擬化身會議淪為空城。</li>
+                <li><strong>遠距已成定局：</strong>美國近 <strong>1/3</strong> 帶薪工作日居家，對工作者價值最高等同<strong>加薪 15%</strong>。</li>
+                <li><strong>搶跑窗口：</strong>技術商業化需 <strong>20–50 年</strong>（1956 AI → 2022 ChatGPT）；不等 SaaS 成熟，應立即運用現有藍圖自建優勢。</li>
+              </ul>
+            </div>
+            <div class="mck-card">
+              <h4>通往未來工作的五大支柱（表 18-1 整合）</h4>
+              <ol style="margin:0;padding-left:18px;font-size:13px;color:#334155;line-height:1.65;">
+                <li><strong>專家無處不在：</strong>在恰好需要的時刻觸達全球專業。</li>
+                <li><strong>彈性組織：</strong>小團隊按需具備大企業規模（謹記《人月神話》勿盲目加人）。</li>
+                <li><strong>按需專家：</strong>隨時獲取碎片化 <strong>15 分鐘</strong>專家診斷建議。</li>
+                <li><strong>可信專家：</strong>以實績與審核機制大幅降低外部協作風險。</li>
+                <li><strong>高質量協作數據（破除格魯丁悖論）：</strong>配置專職<strong>人力資源數據科學家</strong>記錄真實協作軌跡，而非紙面組織圖。</li>
+              </ol>
+            </div>
+          </div>
+          <div class="takeaway-bar">
+            <strong>全書論證一條龍：</strong>交易成本趨零（Ch1）→ 專家豐裕＋角色清晰＋源代碼進化（Ch2–7）→ 鳥瞰領導＋修復透明（Ch8–11）→ 六大 AI 算力引擎（Ch12–17）→ 超越身臨其境五大支柱（結語）。
+          </div>
+        `,
+        notes: {
+          conclusion: '停止模仿線下「身臨其境」，轉而經營線下永遠贏不了的五大閃速優勢，並立刻補上「專職人力數據科學家」這塊最關鍵的拼圖。',
+          evidence: '格魯丁悖論指出：最懂一線真實協作的人，往往最沒時間與動力去更新文檔，因此必須靠專職數據角色與 AI 自動沉澱真實組織軌跡。',
+          transition: '讀完這本書，我們公司團隊明天就能立刻落地的具體行動是什麼？來看最後一頁行動方案與附錄。',
+        },
+      },
+      {
+        no: 18,
+        section: '企業落地行動與附錄｜ACTION PLAN',
+        title: '公司團隊明天即可啟動的 4 項「閃速團隊」導入行動與核心詞彙附錄',
+        html: `
+          <table class="mck-table">
+            <thead>
+              <tr><th style="width:16%;">行動維度</th><th style="width:42%;">具體落地做法（忠於原書方法論）</th><th style="width:24%;">對應原書章節</th><th style="width:18%;">立即啟動指標</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>1. 角色與 SSOT</strong></td>
+                <td>針對下一個跨部門或創新專案，開工前先畫「角色接口圖＋單一信息源（SSOT）」並規定變更一律走「提議—審核—同步」PR 規則。</td>
+                <td>Ch 03 角色清晰度<br/>Ch 07 源代碼思維</td>
+                <td>本週 1 個試點專案</td>
+              </tr>
+              <tr>
+                <td><strong>2. 1 天止損與預審池</strong></td>
+                <td>高不確定性構想先用「1 天視覺原型／小型付費試做」快速驗證；把驗證通過的內外部專家沉澱為公司專屬「預審專家池」。</td>
+                <td>Ch 02 專家豐裕<br/>Ch 04 極速招聘</td>
+                <td>建立首批 10 位專家名單</td>
+              </tr>
+              <tr>
+                <td><strong>3. 組織樂高模板庫</strong></td>
+                <td>將公司重複性專案拆解為「輸入→角色→耗時→輸出」標準任務卡片，建立內部 TeamHub 模板庫供專案經理直接搜尋微調。</td>
+                <td>Ch 13 組織樂高<br/>結語 數據基建</td>
+                <td>沉澱 3 套標準模板</td>
+              </tr>
+              <tr>
+                <td><strong>4. 修復文化與透明溝通</strong></td>
+                <td>導入 AI 工具改變流程時，比照 B12 用「一張幻燈片實測數據」雙向溝通；遇執行偏差全面改採「非責難反饋＋後臺私訊修復」。</td>
+                <td>Ch 10 協作修復<br/>Ch 11 透明規則</td>
+                <td>納入主管共學守則</td>
+              </tr>
+            </tbody>
+          </table>
+          <div class="mck-card" style="padding:12px 16px;">
+            <h4 style="margin-bottom:4px;">📌 延伸深挖附錄（建議於首頁搜尋欄快速檢索複習）</h4>
+            <p style="margin:0;font-size:12.5px;color:#475569;">
+              <strong>核心術語：</strong>科斯交易成本、Foundry、角色清晰度、單一信息源（SSOT）、過程知識光譜、拉取請求（PR）、剩餘複雜度、連接點位置（Linking Pin）、後臺修復、聲譽膨脹、Karma 評分、組織樂高（TeamHub）、時間受限多臂老虎機（DreamTeam）、網絡輪換（Hive）、Smallville 模擬、利益-權利-權力框架（Rehearsal）、團隊分裂得分、平行世界重啟、格魯丁悖論、超越身臨其境。
+            </p>
+          </div>
+        `,
+        notes: {
+          conclusion: '不需要等昂貴的專用系統，只要從「一個試點專案的角色圖譜＋SSOT＋PR 變更＋1 天原型＋非責難修復」做起，公司明天就能啟動閃速團隊進化。',
+          evidence: '歡迎團隊成員直接在右側「雲端共學筆記」寫下各自部門最適合導入「內部閃速借調」或「組織樂高」的第一個場景！',
+          transition: '簡報到此圓滿結束，您可以點擊左上角返回知識庫首頁，或使用搜尋欄快速查找任何關鍵概念。',
+        },
+      },
+    ];
+
+    (function () {
+      const authGate = document.getElementById('authGate');
+      const deckApp = document.getElementById('deckApp');
+      const authStatus = document.getElementById('authStatus');
+      const slideCanvas = document.getElementById('slideCanvas');
+      const progressFill = document.getElementById('progressFill');
+      const slideCounter = document.getElementById('slideCounter');
+      const slideTiming = document.getElementById('slideTiming');
+      const deckWorkspace = document.getElementById('deckWorkspace');
+      const sidePanel = document.getElementById('sidePanel');
+      const btnBookmark = document.getElementById('btnBookmark');
+      const overviewModal = document.getElementById('overviewModal');
+      const overviewGrid = document.getElementById('overviewGrid');
+      const deckSearchInput = document.getElementById('deckSearchInput');
+      const deckSearchResults = document.getElementById('deckSearchResults');
+
+      let currentMember = null;
+      let currentIdx = 0;
+      let myBookmarks = new Set();
+      let allNotes = [];
+
+      function parseHashSlide() {
+        const m = window.location.hash.match(/slide-(\d+)/);
+        if (m) {
+          const n = parseInt(m[1], 10);
+          if (n >= 1 && n <= SLIDES.length) return n - 1;
+        }
+        return 0;
+      }
+
+      function escapeHtml(str) {
+        return String(str || '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      function formatMinutes(idx) {
+        const sec = (idx + 1) * 50;
+        const m = Math.floor(sec / 60);
+        const s = String(sec % 60).padStart(2, '0');
+        return `約 ${m}:${s} / 15:00`;
+      }
+
+      function renderSlideNotes() {
+        const slideNo = SLIDES[currentIdx].no;
+        const list = allNotes.filter((n) => n.slide_no === slideNo);
+        document.getElementById('notesCount').textContent = `${list.length} 則`;
+        const box = document.getElementById('teamNotesList');
+        if (!list.length) {
+          box.innerHTML = `<div style="font-size:12px;color:#94A3B8;padding:8px 0;">本頁尚無團隊筆記，歡迎留下你的見解或行動構想。</div>`;
+          return;
+        }
+        box.innerHTML = list
+          .map(
+            (n) => `
+          <div class="team-note-item">
+            <div class="team-note-meta">
+              <strong>${escapeHtml(n.author_name || n.author_email)}</strong>
+              <span>${new Date(n.created_at).toLocaleDateString('zh-TW')}</span>
+            </div>
+            <div>${escapeHtml(n.content)}</div>
+          </div>
+        `
+          )
+          .join('');
+      }
+
+      function updateBookmarkBtn() {
+        const slideNo = SLIDES[currentIdx].no;
+        const saved = myBookmarks.has(slideNo);
+        btnBookmark.textContent = saved ? '★ 已收藏本頁' : '☆ 收藏本頁';
+        btnBookmark.classList.toggle('btn-accent', saved);
+        btnBookmark.classList.toggle('btn-ghost-dark', !saved);
+      }
+
+      function renderSlide(idx) {
+        currentIdx = Math.max(0, Math.min(SLIDES.length - 1, idx));
+        const s = SLIDES[currentIdx];
+        history.replaceState(null, '', `#slide-${s.no}`);
+
+        if (s.isCover) {
+          slideCanvas.className = 'slide-canvas cover-slide';
+          slideCanvas.innerHTML = s.html;
+        } else {
+          slideCanvas.className = 'slide-canvas';
+          slideCanvas.innerHTML = `
+            <div class="slide-header">
+              <div class="slide-meta-row">
+                <span class="slide-kicker">${escapeHtml(s.section)}</span>
+                <span class="slide-page-badge">Slide ${s.no} / ${SLIDES.length}</span>
+              </div>
+              <h2 class="slide-action-title">${escapeHtml(s.title)}</h2>
+            </div>
+            <div class="slide-body">${s.html}</div>
+            <div class="slide-footer">
+              <span>AI時代團隊知識庫｜BOOK-01《閃速團隊》15 分鐘麥肯錫導讀</span>
+              <span>嚴格忠於原書來源 · 繁體中文</span>
+            </div>
+          `;
+        }
+
+        progressFill.style.width = `${((currentIdx + 1) / SLIDES.length) * 100}%`;
+        slideCounter.textContent = `${s.no} / ${SLIDES.length}`;
+        slideTiming.textContent = formatMinutes(currentIdx);
+
+        document.getElementById('noteConclusion').textContent = s.notes.conclusion;
+        document.getElementById('noteEvidence').textContent = s.notes.evidence;
+        document.getElementById('noteTransition').textContent = s.notes.transition;
+
+        updateBookmarkBtn();
+        renderSlideNotes();
+      }
+
+      function renderOverview() {
+        overviewGrid.innerHTML = SLIDES.map(
+          (s, i) => `
+          <div class="overview-card ${i === currentIdx ? 'active' : ''}" data-idx="${i}">
+            <div class="ov-no">Slide ${s.no} · ${escapeHtml(s.section)}</div>
+            <div class="ov-title">${escapeHtml(s.title)}</div>
+          </div>
+        `
+        ).join('');
+        overviewGrid.querySelectorAll('.overview-card').forEach((card) => {
+          card.addEventListener('click', () => {
+            renderSlide(parseInt(card.dataset.idx, 10));
+            overviewModal.classList.add('hidden');
+          });
+        });
+      }
+
+      // Navigation & Shortcuts
+      document.getElementById('btnPrev').addEventListener('click', () => renderSlide(currentIdx - 1));
+      document.getElementById('btnNext').addEventListener('click', () => renderSlide(currentIdx + 1));
+      document.getElementById('btnToggleNotes').addEventListener('click', () => {
+        sidePanel.classList.toggle('hidden');
+        deckWorkspace.classList.toggle('notes-hidden');
+      });
+      document.getElementById('btnOverview').addEventListener('click', () => {
+        renderOverview();
+        overviewModal.classList.remove('hidden');
+      });
+      document.getElementById('btnCloseOverview').addEventListener('click', () => {
+        overviewModal.classList.add('hidden');
+      });
+
+      window.addEventListener('keydown', (e) => {
+        if (['INPUT', 'TEXTAREA'].includes(document.activeElement.tagName)) return;
+        if (e.key === 'ArrowRight' || e.key === ' ') {
+          e.preventDefault();
+          renderSlide(currentIdx + 1);
+        } else if (e.key === 'ArrowLeft') {
+          e.preventDefault();
+          renderSlide(currentIdx - 1);
+        } else if (e.key.toLowerCase() === 's') {
+          sidePanel.classList.toggle('hidden');
+          deckWorkspace.classList.toggle('notes-hidden');
+        } else if (e.key.toLowerCase() === 'g') {
+          renderOverview();
+          overviewModal.classList.toggle('hidden');
+        } else if (e.key === '/') {
+          e.preventDefault();
+          deckSearchInput.focus();
+        } else if (e.key === 'Escape') {
+          overviewModal.classList.add('hidden');
+          deckSearchResults.classList.add('hidden');
+        }
+      });
+
+      // In-deck search
+      deckSearchInput.addEventListener('input', () => {
+        const q = deckSearchInput.value.trim().toLowerCase();
+        if (!q) {
+          deckSearchResults.classList.add('hidden');
+          return;
+        }
+        const hits = SLIDES.filter((s) =>
+          `${s.section} ${s.title} ${s.html} ${s.notes.conclusion} ${s.notes.evidence}`
+            .toLowerCase()
+            .includes(q)
+        );
+        deckSearchResults.classList.remove('hidden');
+        if (!hits.length) {
+          deckSearchResults.innerHTML = `<div style="font-size:13px;color:#64748B;">本簡報查無「${escapeHtml(q)}」相關頁面。</div>`;
+          return;
+        }
+        deckSearchResults.innerHTML =
+          `<div style="font-size:12px;font-weight:800;color:#1E3A8A;margin-bottom:8px;">本簡報匹配 ${hits.length} 頁（點擊跳轉）：</div>` +
+          hits
+            .map(
+              (h) => `
+            <div class="search-result-item" data-slide="${h.no - 1}" style="cursor:pointer;margin-top:6px;padding:8px 12px;">
+              <strong>Slide ${h.no}（${escapeHtml(h.section)}）</strong>：${escapeHtml(h.title)}
+            </div>
+          `
+            )
+            .join('');
+        deckSearchResults.querySelectorAll('[data-slide]').forEach((el) => {
+          el.addEventListener('click', () => {
+            renderSlide(parseInt(el.dataset.slide, 10));
+            deckSearchResults.classList.add('hidden');
+            deckSearchInput.value = '';
+          });
+        });
+      });
+
+      // Bookmark toggle
+      btnBookmark.addEventListener('click', async () => {
+        if (!currentMember) return;
+        const slideNo = SLIDES[currentIdx].no;
+        if (myBookmarks.has(slideNo)) {
+          await window.AITKB.sb
+            .from('aitkb_bookmarks')
+            .delete()
+            .eq('user_email', currentMember.email)
+            .eq('book_id', BOOK_ID)
+            .eq('slide_no', slideNo);
+          myBookmarks.delete(slideNo);
+        } else {
+          await window.AITKB.sb.from('aitkb_bookmarks').upsert([
+            {
+              user_email: currentMember.email,
+              book_id: BOOK_ID,
+              slide_no: slideNo,
+              label: SLIDES[currentIdx].title,
+            },
+          ]);
+          myBookmarks.add(slideNo);
+        }
+        updateBookmarkBtn();
+      });
+
+      // Add Team Note
+      document.getElementById('formAddNote').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const input = document.getElementById('noteInput');
+        const content = input.value.trim();
+        if (!content || !currentMember) return;
+        const slideNo = SLIDES[currentIdx].no;
+        const { data, error } = await window.AITKB.sb
+          .from('aitkb_notes')
+          .insert([
+            {
+              book_id: BOOK_ID,
+              slide_no: slideNo,
+              author_email: currentMember.email,
+              author_name: currentMember.name,
+              content,
+            },
+          ])
+          .select();
+        if (!error && data) {
+          allNotes.unshift(data[0]);
+          input.value = '';
+          renderSlideNotes();
+        }
+      });
+
+      document.getElementById('btnGoogleLogin').addEventListener('click', async () => {
+        try {
+          authStatus.textContent = '正在導向 Google 安全登入...';
+          authStatus.className = 'auth-status info';
+          await window.AITKB.signInWithGoogle();
+        } catch (err) {
+          authStatus.textContent = '登入失敗：' + (err.message || err);
+          authStatus.className = 'auth-status error';
+        }
+      });
+
+      async function loadCollabData() {
+        const [{ data: bms }, { data: notes }] = await Promise.all([
+          window.AITKB.sb
+            .from('aitkb_bookmarks')
+            .select('slide_no')
+            .eq('user_email', currentMember.email)
+            .eq('book_id', BOOK_ID),
+          window.AITKB.sb
+            .from('aitkb_notes')
+            .select('*')
+            .eq('book_id', BOOK_ID)
+            .order('created_at', { ascending: false }),
+        ]);
+        myBookmarks = new Set((bms || []).map((b) => b.slide_no));
+        allNotes = notes || [];
+      }
+
+      async function init() {
+        const member = await window.AITKB.getCurrentMember();
+        if (!member || !member.active) {
+          authGate.classList.remove('hidden');
+          deckApp.classList.add('hidden');
+          return;
+        }
+        currentMember = member;
+        authGate.classList.add('hidden');
+        deckApp.classList.remove('hidden');
+
+        const pill = document.getElementById('deckUserPill');
+        pill.textContent = member.isAdmin ? '管理者' : '使用者';
+        pill.className = 'role-badge ' + (member.isAdmin ? 'admin' : 'user');
+
+        await loadCollabData();
+        renderSlide(parseHashSlide());
+        window.AITKB.logAudit(member.email, 'view_deck', { book_id: BOOK_ID });
+      }
+
+      window.AITKB.sb.auth.onAuthStateChange((event) => {
+        if (event === 'SIGNED_IN') init();
+      });
+
+      init();
+    })();
+  </script>
+</body>
+</html>
