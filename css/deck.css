@@ -428,3 +428,144 @@ body.deck-body {
     min-height: auto;
   }
 }
+
+/* Fullscreen Presentation Mode — Large, Crisp, Conference-Room Readable */
+body.is-fullscreen .deck-topbar,
+body.is-fullscreen #sidePanel,
+body.is-fullscreen #deckSearchResults {
+  display: none !important;
+}
+
+body.is-fullscreen .deck-workspace {
+  grid-template-columns: 1fr !important;
+  max-width: 100vw !important;
+  width: 100vw;
+  height: 100vh;
+  padding: 16px 28px 14px;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+body.is-fullscreen .deck-stage-wrap {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 12px;
+  height: 100%;
+  max-width: 1680px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+body.is-fullscreen .slide-canvas {
+  flex: 1;
+  min-height: 0;
+  max-height: calc(100vh - 88px);
+  overflow-y: auto;
+  border-radius: 14px;
+}
+
+body.is-fullscreen .slide-canvas.cover-slide {
+  padding: 64px 76px;
+}
+
+body.is-fullscreen .slide-canvas.cover-slide h1 {
+  font-size: 56px !important;
+}
+
+body.is-fullscreen .slide-canvas.cover-slide p {
+  font-size: 25px !important;
+}
+
+body.is-fullscreen .slide-header {
+  padding: 26px 44px 18px;
+}
+
+body.is-fullscreen .slide-kicker {
+  font-size: 14px;
+}
+
+body.is-fullscreen .slide-page-badge {
+  font-size: 14px;
+  padding: 4px 14px;
+}
+
+body.is-fullscreen .slide-action-title {
+  font-size: 28px;
+  line-height: 1.35;
+}
+
+body.is-fullscreen .slide-body {
+  padding: 24px 44px 28px;
+  gap: 20px;
+}
+
+body.is-fullscreen .mck-card {
+  padding: 20px 24px;
+}
+
+body.is-fullscreen .mck-card h4 {
+  font-size: 18px;
+  margin-bottom: 10px;
+}
+
+body.is-fullscreen .mck-card ul,
+body.is-fullscreen .mck-card ol,
+body.is-fullscreen .mck-card p {
+  font-size: 16.5px !important;
+  line-height: 1.68 !important;
+}
+
+body.is-fullscreen .mck-table {
+  font-size: 15.5px;
+}
+
+body.is-fullscreen .mck-table th,
+body.is-fullscreen .mck-table td {
+  padding: 12px 15px;
+}
+
+body.is-fullscreen .takeaway-bar {
+  font-size: 16.5px;
+  padding: 15px 22px;
+}
+
+body.is-fullscreen .svg-frame {
+  padding: 12px;
+}
+
+body.is-fullscreen .svg-frame img {
+  max-height: 54vh;
+}
+
+body.is-fullscreen .slide-footer {
+  padding: 12px 44px;
+  font-size: 13.5px;
+}
+
+body.is-fullscreen .deck-controls {
+  padding: 8px 18px;
+  background: rgba(15, 30, 61, 0.92);
+}
+
+.btn-icon-pptx {
+  background: rgba(217, 119, 6, 0.16);
+  color: #FCD34D;
+  border: 1px solid rgba(251, 191, 36, 0.45);
+  padding: 7px 12px;
+}
+
+.btn-icon-pptx:hover {
+  background: #D97706;
+  color: #081226;
+  border-color: #D97706;
+}
+
+.btn-icon-pptx:disabled {
+  opacity: 0.65;
+  cursor: wait;
+}
+
